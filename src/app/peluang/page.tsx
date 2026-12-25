@@ -44,7 +44,7 @@ export default function HalamanPeluang() {
               {daftarAlumni.length} alumni kami sudah melangkah dari kelas ke tahap magang di Rata Coffee.{" "}
               <Link href="/alumni" className={`${tautan} decoration-kuning`}>Kenalan dengan mereka</Link>
             </p>
-            <FotoBerlabel foto={foto.portafilter} rasio="aspect-[4/3]" posisi="50% 42%" sizes="(min-width: 1024px) 34rem, 92vw" className="mt-9" />
+            <FotoBerlabel foto={foto.manualBrew} rasio="aspect-[4/3]" posisi="50% 55%" sizes="(min-width: 1024px) 34rem, 92vw" className="mt-9" />
           </div>
           <div className="lg:pt-2">
             <DaftarNilai
@@ -76,7 +76,7 @@ export default function HalamanPeluang() {
               dengan laba bersih Rp90,1 miliar dari 316 gerai. Skalanya memang jauh di atas usaha baru, tetapi
               ini bukti kopi lokal bisa jadi bisnis yang untung.
             </p>
-            <FotoBerlabel foto={foto.duaGelas} rasio="aspect-[4/3]" sizes="(min-width: 1024px) 34rem, 92vw" className="mt-9 [&_figcaption]:bg-espresso [&_figcaption]:text-krem" />
+            <FotoBerlabel foto={foto.hasilPeserta} rasio="aspect-[4/3]" posisi="50% 48%" sizes="(min-width: 1024px) 34rem, 92vw" className="mt-9 [&_figcaption]:bg-espresso [&_figcaption]:text-krem" />
           </div>
           <div className="lg:pt-2">
             <DaftarNilai
