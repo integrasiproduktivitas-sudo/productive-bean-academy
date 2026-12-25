@@ -34,5 +34,5 @@ grep -rn "PERLU_DIISI" src/config src/data src/app
 
 ## Sebelum tayang
 
-1. Isi `NEXT_PUBLIC_SITE_URL` di hosting, misalnya `https://domainkamu.com`. Dipakai untuk canonical, sitemap, dan structured data.
+1. Alamat situs ada di `url` pada `src/config/situs.ts` (sekarang `https://productivebean.linkproductive.com`). Dipakai untuk canonical, sitemap, dan structured data.
 2. Isi foto latte art di `src/data/galeri.ts`. Setelah angka biaya dan tanggal kelas pasti, isi di `src/data/program.ts`, lalu tambahkan `offers` dan `hasCourseInstance` di `src/lib/seo.ts`.

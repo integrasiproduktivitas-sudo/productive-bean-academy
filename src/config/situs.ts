@@ -6,17 +6,12 @@
 /** Penanda untuk informasi yang belum dikonfirmasi. Tampil dengan gaya khusus di situs. */
 export const PERLU_DIISI = "[PERLU DIISI]";
 
-const domainVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-
 export const situs = {
   nama: "Productive Bean Academy",
   deskripsi:
     "Sekolah barista dan bisnis kopi dari Link Productive. Belajar kopi lewat praktik, dari dasar sampai siap kerja atau merintis usaha.",
-  /** Isi NEXT_PUBLIC_SITE_URL di hosting setelah domain ditentukan. */
-  url: (
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (domainVercel ? `https://${domainVercel}` : "http://localhost:3000")
-  ).replace(/\/$/, ""),
+  /** Alamat resmi situs, dipakai untuk Google dan pratinjau tautan. Tanpa garis miring di akhir. */
+  url: "https://productivebean.linkproductive.com",
 };
 
 export const induk = {
