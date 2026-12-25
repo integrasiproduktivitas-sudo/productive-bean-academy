@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { induk, kantor, kontak, situs, sosial } from "@/config/situs";
+import { induk, kantor, kontak, situs, sosial, tempatPraktik } from "@/config/situs";
 import type { Program } from "@/data/program";
 
 export function metadataHalaman(judul: string, deskripsi: string, jalur: string): Metadata {
@@ -21,6 +21,14 @@ export function metadataHalaman(judul: string, deskripsi: string, jalur: string)
 
 const idOrganisasi = `${situs.url}/#organisasi`;
 
+const alamatLd = (k: (typeof kantor)[number]) => ({
+  "@type": "PostalAddress",
+  streetAddress: k.jalan,
+  addressLocality: k.kota,
+  ...(k.wilayah && { addressRegion: k.wilayah }),
+  addressCountry: "ID",
+});
+
 export const ldOrganisasi = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
@@ -32,23 +40,18 @@ export const ldOrganisasi = {
   email: kontak.email,
   telephone: kontak.whatsapp.internasional,
   sameAs: sosial.map((s) => s.url),
+  address: alamatLd(tempatPraktik),
   parentOrganization: {
     "@type": "Organization",
     name: induk.nama,
     legalName: induk.perusahaan,
     url: induk.url,
-    address: kantor.map((k) => ({
-      "@type": "PostalAddress",
-      streetAddress: k.jalan,
-      addressLocality: k.kota,
-      ...(k.wilayah && { addressRegion: k.wilayah }),
-      addressCountry: "ID",
-    })),
+    address: kantor.map(alamatLd),
   },
 };
 
 /**
- * Biaya, jadwal, dan lokasi sengaja tidak dimasukkan selama masih "[PERLU DIISI]".
+ * Biaya dan jadwal sengaja tidak dimasukkan selama masih "[PERLU DIISI]".
  * Setelah pasti, tambahkan `offers` dan `hasCourseInstance` di sini.
  */
 export function ldKursus(p: Program) {

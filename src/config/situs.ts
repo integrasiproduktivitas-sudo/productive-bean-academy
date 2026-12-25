@@ -41,6 +41,8 @@ export const kantor = [
     jalan: "Office Business BBS III Blok B3 No 9",
     kota: "Cilegon",
     wilayah: "Banten",
+    /** Nama di Google Maps, supaya peta menunjuk titik yang tepat */
+    peta: "Barista Productive Academy | By Link Productive - Cilegon",
   },
   {
     id: "yogyakarta",
@@ -48,14 +50,13 @@ export const kantor = [
     jalan: "Jl. Daradasih No. 28A, Patangpuluhan, Wirobrajan",
     kota: "Yogyakarta",
     wilayah: "",
+    peta: "",
   },
 ];
 
-/**
- * Alamat kantor di atas BUKAN lokasi praktik.
- * Isi setelah lokasi praktik dikonfirmasi.
- */
-export const lokasiPraktik = PERLU_DIISI;
+/** Praktik berlangsung di kantor Cilegon (dikonfirmasi 25 Desember 2026). */
+export const tempatPraktik = kantor[0];
+export const lokasiPraktik = `${tempatPraktik.jalan}, ${tempatPraktik.kota}, ${tempatPraktik.wilayah}`;
 
 export const sosial = [
   {

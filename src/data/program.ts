@@ -23,7 +23,7 @@ export type Program = {
   alat: string[];
   catatanAlat: string;
   foto: { src: StaticImageData; alt: string; label: string; posisi?: string };
-  /** Semua nilai di bawah belum dikonfirmasi */
+  /** Nilai "[PERLU DIISI]" belum dikonfirmasi */
   info: {
     durasi: string;
     jadwal: string;

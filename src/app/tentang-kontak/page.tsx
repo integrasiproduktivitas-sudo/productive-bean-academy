@@ -1,13 +1,12 @@
 import { KepalaHalaman } from "@/components/kepala-halaman";
-import { Isi } from "@/components/isi";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
-import { induk, kantor, kontak, lokasiPraktik, situs, sosial } from "@/config/situs";
+import { induk, kantor, kontak, situs, sosial, tempatPraktik } from "@/config/situs";
 import { semuaProgram } from "@/data/program";
 import { metadataHalaman } from "@/lib/seo";
 
 export const metadata = metadataHalaman(
   "Tentang dan kontak",
-  "Kenali Productive Bean Academy dan hubungi kami lewat WhatsApp atau email. Kantor Link Productive ada di Cilegon dan Yogyakarta.",
+  "Kenali Productive Bean Academy dan hubungi kami lewat WhatsApp atau email. Praktik di Cilegon, kantor Link Productive ada di Cilegon dan Yogyakarta.",
   "/tentang-kontak",
 );
 
@@ -62,17 +61,20 @@ export default function HalamanTentangKontak() {
 
       <section className="seksi bg-susu">
         <div className="wadah">
-          <h2>Alamat kantor</h2>
+          <h2>Lokasi praktik dan kantor</h2>
           <p className="mt-4 max-w-[60ch] text-lg">
-            Alamat berikut adalah kantor, bukan lokasi praktik. Lokasi praktik: <Isi>{lokasiPraktik}</Isi>
+            Kelas praktik berlangsung di {tempatPraktik.nama.replace("Kantor", "kantor")}.
           </p>
           <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-10">
             {kantor.map((k) => {
               const alamat = [k.jalan, k.kota, k.wilayah].filter(Boolean).join(", ");
-              const cari = encodeURIComponent(alamat);
+              const cari = encodeURIComponent(k.peta || alamat);
               return (
                 <div key={k.id}>
-                  <h3 className="text-xl">{k.nama}</h3>
+                  <h3 className="text-xl">
+                    {k.nama}
+                    {k.id === tempatPraktik.id && " (lokasi praktik)"}
+                  </h3>
                   <address className="mt-1 not-italic">{alamat}</address>
                   <iframe
                     title={`Peta ${k.nama}`}

@@ -1,4 +1,4 @@
-import { PERLU_DIISI } from "@/config/situs";
+import { lokasiPraktik, PERLU_DIISI } from "@/config/situs";
 
 export type TanyaJawab = { tanya: string; jawab: string };
 
@@ -30,7 +30,7 @@ export const faqUmum: TanyaJawab[] = [
   },
   {
     tanya: "Di mana lokasi praktiknya?",
-    jawab: `Lokasi praktik: ${PERLU_DIISI}. Alamat di halaman Kontak adalah alamat kantor.`,
+    jawab: `Di kantor Link Productive Cilegon: ${lokasiPraktik}. Petanya ada di halaman Tentang & Kontak.`,
   },
   {
     tanya: "Berapa biaya, durasi, dan jadwalnya? Apakah ada sertifikat?",
