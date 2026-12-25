@@ -6,6 +6,7 @@ import { FotoBerlabel } from "@/components/foto-berlabel";
 import { KartuAlumni } from "@/components/kartu-alumni";
 import { KolaseHero } from "@/components/kolase-hero";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
+import { AngkaPasar } from "@/components/angka-pasar";
 import { UlasanGoogle } from "@/components/ulasan-google";
 import { Button } from "@/components/ui/button";
 import { situs } from "@/config/situs";
@@ -94,6 +95,16 @@ export default function Beranda() {
             </div>
           </div>
         ))}
+      </section>
+
+      <section className="seksi bg-espresso text-krem">
+        <div className="wadah">
+          <h2 className="mb-10 max-w-[24ch] md:mb-14">Kenapa sekarang waktu yang baik untuk belajar kopi</h2>
+          <AngkaPasar />
+          <Button asChild size="xl" className="mt-10 w-full sm:w-auto">
+            <Link href="/peluang">Lihat peluang, gaji, dan modal</Link>
+          </Button>
+        </div>
       </section>
 
       <section className="seksi">

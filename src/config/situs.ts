@@ -78,6 +78,7 @@ export const sosial = [
 
 export const navigasi = [
   { label: "Beranda", href: "/" },
+  { label: "Peluang", href: "/peluang" },
   { label: "Program", href: "/program" },
   { label: "Galeri", href: "/galeri" },
   { label: "Alumni", href: "/alumni" },

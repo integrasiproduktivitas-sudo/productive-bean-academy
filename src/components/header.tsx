@@ -24,7 +24,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-espresso/15 bg-krem">
-      <div className="wadah flex h-18 items-center justify-between gap-6">
+      <div className="wadah flex h-18 items-center justify-between gap-4 xl:gap-6">
         <Link href="/" className="py-3">
           <Logo />
         </Link>
@@ -36,7 +36,7 @@ export function Header() {
                 <Link
                   href={n.href}
                   aria-current={aktif(n.href)}
-                  className="block px-3 py-2.5 text-base font-semibold decoration-kuning decoration-4 underline-offset-8 hover:underline aria-[current=page]:underline"
+                  className="block px-2 py-2.5 text-base whitespace-nowrap xl:px-3 font-semibold decoration-kuning decoration-4 underline-offset-8 hover:underline aria-[current=page]:underline"
                 >
                   {n.label}
                 </Link>
