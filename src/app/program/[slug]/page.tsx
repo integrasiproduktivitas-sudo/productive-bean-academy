@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Ajakan } from "@/components/ajakan";
 import { DaftarFaq } from "@/components/daftar-faq";
-import { Isi } from "@/components/isi";
 import { JsonLd } from "@/components/json-ld";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import {
@@ -94,6 +93,26 @@ export default async function DetailProgram({ params }: PageProps<"/program/[slu
           </section>
 
           <section>
+            <h2>Pilihan paket</h2>
+            <p className="mt-5 max-w-[60ch]">{p.catatanPaket}</p>
+            <ul className="mt-6 border-t border-espresso/25">
+              {p.paket.map((k) => (
+                <li key={k.nama} className="grid gap-x-8 gap-y-2 border-b border-espresso/25 py-6 md:grid-cols-[1fr_1.35fr]">
+                  <div>
+                    <h3 className="text-xl">{k.nama}</h3>
+                    <p className="mt-1 font-semibold text-muted-foreground">{k.kuota}</p>
+                  </div>
+                  <ul className="list-disc space-y-1 pl-5 marker:text-espresso/60">
+                    {k.isi.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
             <h2>Setelah program</h2>
             <ul className="mt-6 space-y-3">
               {p.hasil.map((h) => (
@@ -169,9 +188,9 @@ function InfoProgram({ p }: { p: Program }) {
       <h2 id="judul-info" className="text-2xl">Jadwal, biaya, dan lokasi</h2>
       <dl className="mt-5">
         {(Object.keys(labelInfo) as (keyof Program["info"])[]).map((k) => (
-          <div key={k} className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-espresso/20 py-3">
-            <dt className="font-semibold">{labelInfo[k]}</dt>
-            <dd><Isi>{p.info[k]}</Isi></dd>
+          <div key={k} className="border-b border-espresso/20 py-3">
+            <dt className="text-[0.9375rem] text-muted-foreground">{labelInfo[k]}</dt>
+            <dd className="font-semibold">{p.info[k]}</dd>
           </div>
         ))}
       </dl>

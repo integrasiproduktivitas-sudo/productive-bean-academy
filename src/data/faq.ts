@@ -1,4 +1,4 @@
-import { lokasiPraktik, PERLU_DIISI } from "@/config/situs";
+import { lokasiPraktik } from "@/config/situs";
 
 export type TanyaJawab = { tanya: string; jawab: string };
 
@@ -33,7 +33,13 @@ export const faqUmum: TanyaJawab[] = [
     jawab: `Di kantor Link Productive Cilegon: ${lokasiPraktik}. Petanya ada di halaman Tentang & Kontak.`,
   },
   {
-    tanya: "Berapa biaya, durasi, dan jadwalnya? Apakah ada sertifikat?",
-    jawab: `Biaya: ${PERLU_DIISI}. Durasi: ${PERLU_DIISI}. Jadwal: ${PERLU_DIISI}. Sertifikat: ${PERLU_DIISI}.`,
+    tanya: "Apakah ada sertifikat?",
+    jawab:
+      "Ada. Peserta Program Barista Profesional mendapat Sertifikat Pelatihan Barista Profesional, dan peserta Program Barista & Bisnis Kopi mendapat Sertifikat Program Barista & Bisnis Kopi.",
+  },
+  {
+    tanya: "Berapa biaya, durasi, dan jadwalnya?",
+    jawab:
+      "Biaya dan durasi mengikuti paket yang kamu pilih. Perbedaan tiap paket ada di halaman detail program. Untuk rincian biaya dan tanggal kelas terdekat, kirim pesan WhatsApp. Konsultasinya gratis.",
   },
 ];

@@ -17,7 +17,7 @@ Versi produksi: `npm run build` lalu `npm start`.
 | Yang diubah | File |
 | --- | --- |
 | Kontak, alamat, media sosial, lokasi praktik | `src/config/situs.ts` |
-| Program: materi, alat, biaya, jadwal, mentor, sertifikat, FAQ program | `src/data/program.ts` |
+| Program: materi, alat, paket, biaya, jadwal, mentor, sertifikat, FAQ program | `src/data/program.ts` |
 | FAQ beranda | `src/data/faq.ts` |
 | Alumni | `src/data/alumni.ts` (foto di `src/assets/alumni`) |
 | Testimoni dan nilai Google | `src/data/ulasan.ts` |
@@ -34,4 +34,4 @@ grep -rn "PERLU_DIISI" src/config src/data src/app
 ## Sebelum tayang
 
 1. Isi `NEXT_PUBLIC_SITE_URL` di hosting, misalnya `https://domainkamu.com`. Dipakai untuk canonical, sitemap, dan structured data.
-2. Ganti semua `PERLU_DIISI`. Setelah biaya dan jadwal pasti, tambahkan `offers` dan `hasCourseInstance` di `src/lib/seo.ts`.
+2. Isi foto latte art di `src/data/galeri.ts`. Setelah angka biaya dan tanggal kelas pasti, isi di `src/data/program.ts`, lalu tambahkan `offers` dan `hasCourseInstance` di `src/lib/seo.ts`.

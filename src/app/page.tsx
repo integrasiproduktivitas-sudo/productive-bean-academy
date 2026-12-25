@@ -148,10 +148,13 @@ export default function Beranda() {
         <div className="wadah">
           <h2 className="max-w-[22ch]">Dari kelas, mereka lanjut magang di kedai kopi</h2>
           <div className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-6 lg:gap-10">
-            {daftarAlumni.map((a) => (
+            {daftarAlumni.slice(0, 3).map((a) => (
               <KartuAlumni key={a.nama} alumni={a} />
             ))}
           </div>
+          <Button asChild size="xl" className="mt-10 w-full sm:w-auto">
+            <Link href="/alumni">Lihat semua {daftarAlumni.length} alumni</Link>
+          </Button>
         </div>
       </section>
 

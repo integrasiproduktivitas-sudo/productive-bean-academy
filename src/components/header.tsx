@@ -51,8 +51,9 @@ export function Header() {
 
         <Sheet open={buka} onOpenChange={setBuka}>
           <SheetTrigger asChild>
-            <Button variant="ghost" className="-mr-3 size-12 lg:hidden" aria-label="Buka menu">
-              <MenuIcon className="size-7" />
+            <Button variant="ghost" className="-mr-3 h-12 gap-2 px-3 text-base font-bold lg:hidden">
+              <MenuIcon className="size-7" aria-hidden="true" />
+              Menu
             </Button>
           </SheetTrigger>
           <SheetContent className="w-[86vw] gap-0 border-0 bg-espresso text-krem">
@@ -60,7 +61,7 @@ export function Header() {
             <SheetDescription className="sr-only">Navigasi situs</SheetDescription>
             <nav aria-label="Menu" className="px-6 pt-4">
               <ul>
-                {[{ label: "Beranda", href: "/" }, ...navigasi].map((n) => (
+                {navigasi.map((n) => (
                   <li key={n.href} className="border-b border-krem/20">
                     <Link
                       href={n.href}

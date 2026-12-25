@@ -1,7 +1,15 @@
 import Image from "next/image";
 import type { Alumni } from "@/data/alumni";
+import { cn } from "@/lib/utils";
 
-export function KartuAlumni({ alumni, tingkat = "h3" }: { alumni: Alumni; tingkat?: "h2" | "h3" }) {
+type Props = {
+  alumni: Alumni;
+  tingkat?: "h2" | "h3";
+  /** Ukuran kecil untuk daftar panjang di halaman Alumni */
+  ringkas?: boolean;
+};
+
+export function KartuAlumni({ alumni, tingkat = "h3", ringkas = false }: Props) {
   const Judul = tingkat;
   return (
     <article>
@@ -9,13 +17,17 @@ export function KartuAlumni({ alumni, tingkat = "h3" }: { alumni: Alumni; tingka
         <Image
           src={alumni.foto}
           alt={`Potret ${alumni.nama} mengenakan celemek barista`}
-          sizes="(min-width: 1024px) 24rem, (min-width: 640px) 33vw, 92vw"
+          sizes={
+            ringkas
+              ? "(min-width: 1024px) 18rem, (min-width: 640px) 31vw, 46vw"
+              : "(min-width: 1024px) 24rem, (min-width: 640px) 33vw, 92vw"
+          }
           className="h-[88%] w-full object-contain object-bottom"
         />
       </div>
-      <Judul className="mt-5 text-xl leading-snug font-bold tracking-tight">{alumni.nama}</Judul>
-      <p className="font-semibold text-muted-foreground">{alumni.langkah}</p>
-      <p className="mt-3">{alumni.cerita}</p>
+      <Judul className={cn("leading-snug font-bold tracking-tight", ringkas ? "mt-4 text-lg" : "mt-5 text-xl")}>{alumni.nama}</Judul>
+      <p className={cn("font-semibold text-muted-foreground", ringkas && "text-[0.9375rem]")}>{alumni.langkah}</p>
+      <p className={ringkas ? "mt-2 text-[0.9375rem] leading-relaxed" : "mt-3"}>{alumni.cerita}</p>
     </article>
   );
 }

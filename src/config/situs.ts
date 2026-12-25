@@ -77,6 +77,7 @@ export const sosial = [
 ];
 
 export const navigasi = [
+  { label: "Beranda", href: "/" },
   { label: "Program", href: "/program" },
   { label: "Galeri", href: "/galeri" },
   { label: "Alumni", href: "/alumni" },

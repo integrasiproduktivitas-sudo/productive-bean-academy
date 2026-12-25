@@ -9,7 +9,7 @@ import { metadataHalaman } from "@/lib/seo";
 
 export const metadata = metadataHalaman(
   "Cerita alumni",
-  "Cerita alumni Program Barista Profesional yang melanjutkan ke tahap magang di kedai kopi.",
+  `Kenalan dengan ${daftarAlumni.length} alumni Program Barista Profesional yang melanjutkan ke tahap magang di Rata Coffee.`,
   "/alumni",
 );
 
@@ -20,12 +20,12 @@ export default function HalamanAlumni() {
     <>
       <KepalaHalaman
         judul="Cerita alumni"
-        teks="Mereka memulai dari mengenal alat, berlatih membuat minuman, lalu melanjutkan ke tahap magang."
+        teks={`${daftarAlumni.length} alumni Program Barista Profesional ini memulai dari mengenal alat, berlatih membuat minuman, lalu magang di Rata Coffee.`}
       />
       <section className="seksi">
-        <div className="wadah grid gap-12 sm:grid-cols-3 sm:gap-6 lg:gap-10">
+        <div className="wadah grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-14">
           {daftarAlumni.map((a) => (
-            <KartuAlumni key={a.nama} alumni={a} tingkat="h2" />
+            <KartuAlumni key={a.nama} alumni={a} tingkat="h2" ringkas />
           ))}
         </div>
       </section>

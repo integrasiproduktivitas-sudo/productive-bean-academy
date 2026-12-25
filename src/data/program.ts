@@ -1,10 +1,12 @@
 import type { StaticImageData } from "next/image";
-import { lokasiPraktik, PERLU_DIISI } from "@/config/situs";
+import { lokasiPraktik } from "@/config/situs";
 import type { TanyaJawab } from "@/data/faq";
 import fotoEspresso from "@/assets/galeri/latihan-espresso.jpg";
 import fotoMesin from "@/assets/galeri/latihan-grinder-mesin.jpg";
 
 export type Modul = { judul: string; isi: string[] };
+
+export type Paket = { nama: string; kuota: string; isi: string[] };
 
 export type Program = {
   slug: string;
@@ -23,7 +25,9 @@ export type Program = {
   alat: string[];
   catatanAlat: string;
   foto: { src: StaticImageData; alt: string; label: string; posisi?: string };
-  /** Nilai "[PERLU DIISI]" belum dikonfirmasi */
+  /** Sumber: FAQ tiap program di linkproductive.com */
+  paket: Paket[];
+  catatanPaket: string;
   info: {
     durasi: string;
     jadwal: string;
@@ -138,13 +142,46 @@ export const programBarista: Program = {
     label: "Latihan espresso",
     posisi: "30% 60%",
   },
+  paket: [
+    {
+      nama: "Starter",
+      kuota: "Maksimal 15 peserta",
+      isi: [
+        "Praktik dasar dan pengenalan ekstraksi espresso",
+        "Sertifikat pelatihan",
+        "Masuk grup alumni",
+      ],
+    },
+    {
+      nama: "Basic",
+      kuota: "Maksimal 12 peserta",
+      isi: [
+        "Praktik espresso dan steaming susu",
+        "Penilaian singkat (mini assessment)",
+        "Sertifikat pelatihan",
+        "Konsultasi 7 hari setelah pelatihan",
+      ],
+    },
+    {
+      nama: "Intensive",
+      kuota: "Maksimal 8 peserta",
+      isi: [
+        "Latihan kalibrasi, konsistensi shot, dan simulasi antrean",
+        "Penilaian singkat dan masukan pribadi yang lebih rinci",
+        "Sertifikat dan keterangan kompetensi praktik",
+        "Konsultasi 30 hari setelah pelatihan",
+      ],
+    },
+  ],
+  catatanPaket:
+    "Semua paket memegang mesin espresso. Makin tinggi paketnya, makin banyak jam praktik dan makin kecil kelasnya.",
   info: {
-    durasi: PERLU_DIISI,
-    jadwal: PERLU_DIISI,
-    biaya: PERLU_DIISI,
+    durasi: "Mengikuti paket. Makin tinggi paketnya, makin banyak jam praktiknya",
+    jadwal: "Dibuka per angkatan. Tanyakan tanggal terdekat lewat WhatsApp",
+    biaya: "Mengikuti paket. Bisa bayar DP dulu, lalu lunas sebelum pelatihan dimulai",
     lokasiPraktik,
-    mentor: PERLU_DIISI,
-    sertifikat: PERLU_DIISI,
+    mentor: "Praktisi industri kopi",
+    sertifikat: "Sertifikat Pelatihan Barista Profesional",
   },
   faq: [
     {
@@ -174,7 +211,13 @@ export const programBarista: Program = {
     },
     {
       tanya: "Berapa biayanya dan kapan jadwalnya?",
-      jawab: `Biaya: ${PERLU_DIISI}. Jadwal: ${PERLU_DIISI}. Tanyakan lewat WhatsApp, konsultasinya gratis.`,
+      jawab:
+        "Biayanya mengikuti paket yang kamu pilih: Starter, Basic, atau Intensive. Pembayaran bisa dicicil dengan DP, lalu dilunasi sebelum pelatihan dimulai. Kelas dibuka per angkatan, jadi kirim pesan WhatsApp untuk rincian biaya dan tanggal terdekat.",
+    },
+    {
+      tanya: "Bagaimana kalau saya batal ikut?",
+      jawab:
+        "Pendaftaranmu bisa dialihkan ke angkatan berikutnya sesuai kebijakan administrasi. Rinciannya dijelaskan saat registrasi.",
     },
   ],
 };
@@ -270,13 +313,37 @@ export const programBisnis: Program = {
     label: "Latihan mesin dan grinder",
     posisi: "50% 70%",
   },
+  paket: [
+    {
+      nama: "Professional",
+      kuota: "Maksimal 15 peserta",
+      isi: [
+        "Keterampilan barista dari dasar",
+        "Menyusun rencana bisnis kopi",
+        "Cocok untuk menyiapkan konsep atau bekerja dulu",
+      ],
+    },
+    {
+      nama: "Business Launch",
+      kuota: "Maksimal 8–10 peserta",
+      isi: [
+        "Semua yang ada di paket Professional",
+        "Magang 5–14 hari di kedai kopi mitra, dengan surat rekomendasi magang",
+        "Rencana bisnis ditinjau mentor",
+        "Pendampingan menyiapkan usaha dan mentoring lanjutan setelah kelas",
+        "Cocok kalau kamu berencana buka usaha dalam 1–3 bulan",
+      ],
+    },
+  ],
+  catatanPaket:
+    "Peserta Professional bisa naik ke Business Launch dengan membayar selisih biaya, selama kuotanya masih ada.",
   info: {
-    durasi: PERLU_DIISI,
-    jadwal: PERLU_DIISI,
-    biaya: PERLU_DIISI,
+    durasi: "Mengikuti paket. Business Launch ditambah magang 5–14 hari",
+    jadwal: "Tanyakan tanggal kelas terdekat lewat WhatsApp",
+    biaya: "Mengikuti paket. Alat dan bahan praktik sudah termasuk",
     lokasiPraktik,
-    mentor: PERLU_DIISI,
-    sertifikat: PERLU_DIISI,
+    mentor: "Praktisi industri kopi",
+    sertifikat: "Sertifikat Program Barista & Bisnis Kopi",
   },
   faq: [
     {
@@ -301,7 +368,8 @@ export const programBisnis: Program = {
     },
     {
       tanya: "Berapa biayanya dan kapan jadwalnya?",
-      jawab: `Biaya: ${PERLU_DIISI}. Jadwal: ${PERLU_DIISI}. Tanyakan lewat WhatsApp, konsultasinya gratis.`,
+      jawab:
+        "Biayanya mengikuti paket yang kamu pilih: Professional atau Business Launch. Alat dan bahan praktik sudah termasuk. Kirim pesan WhatsApp untuk rincian biaya dan tanggal kelas terdekat.",
     },
   ],
 };

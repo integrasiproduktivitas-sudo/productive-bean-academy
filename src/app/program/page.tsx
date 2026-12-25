@@ -1,7 +1,6 @@
 import { CheckIcon, MinusIcon } from "lucide-react";
 import Link from "next/link";
 import { Ajakan } from "@/components/ajakan";
-import { Isi } from "@/components/isi";
 import { KepalaHalaman } from "@/components/kepala-halaman";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { Button } from "@/components/ui/button";
@@ -65,6 +64,7 @@ export default function HalamanProgram() {
                 <Baris key={m} judul={m} nilai={(p) => p === programBisnis} />
               ))}
               <JudulGrup>Pelaksanaan</JudulGrup>
+              <Baris judul="Paket" nilai={(p) => gabung(p.paket.map((k) => k.nama))} />
               {(Object.keys(labelInfo) as (keyof Program["info"])[]).map((k) => (
                 <Baris key={k} judul={labelInfo[k]} nilai={(p) => p.info[k]} />
               ))}
@@ -116,7 +116,7 @@ function Baris({ judul, nilai }: { judul: string; nilai: (p: Program) => string 
         return (
           <TableCell key={p.slug} className={`${sel} ${p === programBisnis ? "bg-kuning/20" : ""}`}>
             {typeof v === "string" ? (
-              <Isi>{v}</Isi>
+              v
             ) : v ? (
               <>
                 <CheckIcon className="size-6" strokeWidth={3} aria-hidden="true" />

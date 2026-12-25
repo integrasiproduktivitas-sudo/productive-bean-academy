@@ -51,8 +51,8 @@ export const ldOrganisasi = {
 };
 
 /**
- * Biaya dan jadwal sengaja tidak dimasukkan selama masih "[PERLU DIISI]".
- * Setelah pasti, tambahkan `offers` dan `hasCourseInstance` di sini.
+ * Angka biaya dan tanggal kelas belum ada, jadi belum dimasukkan.
+ * Setelah ada, tambahkan `offers` dan `hasCourseInstance` di sini.
  */
 export function ldKursus(p: Program) {
   return {
