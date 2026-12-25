@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  color-scheme: light;
+  /* Warna merek */
+  --espresso: #3b2417;
+  --espresso-tua: #2a180e;
+  --krem: #f6efe4;
+  --kuning: #ffd703;
+  --susu: #fffbf4;
+
+  /* Token shadcn/ui */
+  --background: var(--krem);
+  --foreground: var(--espresso);
+  --primary: var(--kuning);
+  --primary-foreground: var(--espresso-tua);
+  --secondary: var(--espresso);
+  --secondary-foreground: var(--krem);
+  --muted: #ebe0cf;
+  --muted-foreground: #6b4e3c;
+  --accent: #ebe0cf;
+  --accent-foreground: var(--espresso);
+  --destructive: #a3261b;
+  --border: #d9c9b2;
+  --input: #d9c9b2;
+  --ring: var(--espresso);
+}
+
+@theme inline {
+  --color-espresso: var(--espresso);
+  --color-espresso-tua: var(--espresso-tua);
+  --color-krem: var(--krem);
+  --color-kuning: var(--kuning);
+  --color-susu: var(--susu);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-padding-top: 5.5rem;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  h1,
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  h1 {
+    font-size: clamp(2.125rem, 1.45rem + 2.9vw, 3.75rem);
+  }
+  h2 {
+    font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  }
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@utility wadah {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 4vw, 2.5rem);
+}
+
+@utility seksi {
+  padding-block: clamp(3.5rem, 2.4rem + 4.5vw, 6.5rem);
+}
+
+/* Label selotip, seperti penanda wadah di balik bar */
+@utility selotip {
+  display: inline-block;
+  background: var(--kuning);
+  color: var(--espresso-tua);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 0.4rem 1.35rem 0.4rem 0.9rem;
+  clip-path: polygon(
+    0 0, 100% 0, calc(100% - 6px) 17%, 100% 34%, calc(100% - 6px) 50%,
+    100% 67%, calc(100% - 6px) 84%, 100% 100%, 0 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,313 @@
+import type { StaticImageData } from "next/image";
+import { lokasiPraktik, PERLU_DIISI } from "@/config/situs";
+import type { TanyaJawab } from "@/data/faq";
+import fotoEspresso from "@/assets/galeri/latihan-espresso.jpg";
+import fotoMesin from "@/assets/galeri/latihan-grinder-mesin.jpg";
+
+export type Modul = { judul: string; isi: string[] };
+
+export type Program = {
+  slug: string;
+  nama: string;
+  /** Kalimat pilihan jalur di beranda */
+  jalur: string;
+  ringkas: string;
+  deskripsiSeo: string;
+  untuk: string[];
+  catatanPeserta: string;
+  tujuan: string;
+  /** Materi yang hanya ada di program ini (dipakai di beranda dan tabel) */
+  materi: string[];
+  modul: Modul[];
+  hasil: string[];
+  alat: string[];
+  catatanAlat: string;
+  foto: { src: StaticImageData; alt: string; label: string; posisi?: string };
+  /** Semua nilai di bawah belum dikonfirmasi */
+  info: {
+    durasi: string;
+    jadwal: string;
+    biaya: string;
+    lokasiPraktik: string;
+    mentor: string;
+    sertifikat: string;
+  };
+  faq: TanyaJawab[];
+};
+
+export const labelInfo: Record<keyof Program["info"], string> = {
+  durasi: "Durasi",
+  jadwal: "Jadwal",
+  biaya: "Biaya",
+  lokasiPraktik: "Lokasi praktik",
+  mentor: "Mentor",
+  sertifikat: "Sertifikat",
+};
+
+export const programBarista: Program = {
+  slug: "barista-profesional",
+  nama: "Program Barista Profesional",
+  jalur: "Mau kerja sebagai barista",
+  ringkas:
+    "Mulai dari mengenal biji kopi, lalu berlatih espresso, susu, manual brew, dan pelayanan sampai terbiasa dengan alur kerja di balik bar.",
+  deskripsiSeo:
+    "Pelatihan barista untuk pemula, fresh graduate, dan pencari kerja: espresso, kalibrasi grinder, steaming susu, manual brew, latte art dasar, dan simulasi kerja.",
+  untuk: ["Pemula", "Fresh graduate", "Pencari kerja", "Pencinta kopi"],
+  catatanPeserta:
+    "Belum pernah menyentuh mesin espresso tidak masalah. Yang dibutuhkan adalah niat belajar dan kesiapan untuk praktik.",
+  tujuan: "Siap melamar kerja sebagai barista",
+  materi: [
+    "Dasar kopi dan espresso",
+    "Kalibrasi grinder",
+    "Steaming susu",
+    "Manual brew",
+    "Latte art dasar",
+    "Pelayanan pelanggan",
+    "Simulasi kerja",
+    "SOP kedai kopi",
+  ],
+  modul: [
+    {
+      judul: "Mengenal kopi",
+      isi: [
+        "Sejarah dan perkembangan kopi",
+        "Arabika, Robusta, dan Liberika",
+        "Proses pascapanen: washed, honey, natural",
+      ],
+    },
+    {
+      judul: "Dasar profesi barista",
+      isi: [
+        "Peran dan etika kerja barista",
+        "SOP kerja dan penataan area bar",
+        "Kebersihan dan keselamatan kerja",
+      ],
+    },
+    {
+      judul: "Espresso dan kalibrasi grinder",
+      isi: [
+        "Mengoperasikan mesin espresso dan grinder",
+        "Grinding, dosing, tamping, dan ekstraksi",
+        "Kalibrasi agar rasa espresso konsisten",
+      ],
+    },
+    {
+      judul: "Susu, latte art, dan manual brew",
+      isi: [
+        "Steaming susu dan latte art dasar",
+        "Cappuccino, latte, dan flat white",
+        "Manual brew: V60, French press, dan tubruk",
+      ],
+    },
+    {
+      judul: "Rasa dan kontrol kualitas",
+      isi: [
+        "Dasar cupping",
+        "Mengenali aroma, rasa, body, dan aftertaste",
+        "Standar kualitas minuman kopi",
+      ],
+    },
+    {
+      judul: "Simulasi kerja dan pelayanan",
+      isi: [
+        "Bermain peran sebagai barista di kedai",
+        "Latihan kecepatan dan pelayanan",
+        "Menghadapi pelanggan dan keluhan dasar",
+      ],
+    },
+  ],
+  hasil: [
+    "Menguasai teknik barista tingkat dasar sampai menengah",
+    "Memahami SOP dan ritme kerja di kedai kopi",
+    "Lebih percaya diri saat melamar kerja",
+  ],
+  alat: [
+    "Mesin espresso",
+    "Grinder",
+    "Portafilter dan tamper",
+    "Alat steaming susu",
+    "Dripper V60",
+    "French press",
+    "Ketel seduh",
+    "Timbangan kopi",
+  ],
+  catatanAlat: "Kamu tidak wajib punya mesin sendiri untuk ikut pelatihan.",
+  foto: {
+    src: fotoEspresso,
+    alt: "Peserta bercelemek memegang portafilter berisi bubuk kopi di samping grinder dan tamper",
+    label: "Latihan espresso",
+    posisi: "30% 60%",
+  },
+  info: {
+    durasi: PERLU_DIISI,
+    jadwal: PERLU_DIISI,
+    biaya: PERLU_DIISI,
+    lokasiPraktik,
+    mentor: PERLU_DIISI,
+    sertifikat: PERLU_DIISI,
+  },
+  faq: [
+    {
+      tanya: "Apakah saya benar-benar memegang mesin espresso?",
+      jawab:
+        "Ya. Peserta tidak hanya melihat demo, tetapi ikut mengoperasikan mesin espresso dan belajar memperbaiki hasil shot.",
+    },
+    {
+      tanya: "Kalau satu teknik belum bisa, boleh diulang?",
+      jawab:
+        "Boleh. Selama sesi praktik berlangsung, kamu bisa mengulang sesuai waktu yang tersedia.",
+    },
+    {
+      tanya: "Bagaimana perkembangan saya dinilai?",
+      jawab:
+        "Lewat pengamatan langsung saat praktik, penilaian rasa dan tampilan minuman, serta simulasi pelayanan. Dari situ kamu tahu apa yang sudah kuat dan apa yang perlu dilatih lagi.",
+    },
+    {
+      tanya: "Bagaimana latihan di rumah tanpa alat?",
+      jawab:
+        "Kamu mendapat checklist latihan, panduan rasio, dan saran alat minimal, jadi tidak perlu membeli mesin sendiri.",
+    },
+    {
+      tanya: "Setelah selesai, apakah dijamin dapat kerja?",
+      jawab:
+        "Tidak ada jaminan penempatan kerja. Kami membantu lewat info lowongan, pendampingan interview, dan grup alumni. Hasilnya tetap bergantung pada kemampuan dan kesiapanmu.",
+    },
+    {
+      tanya: "Berapa biayanya dan kapan jadwalnya?",
+      jawab: `Biaya: ${PERLU_DIISI}. Jadwal: ${PERLU_DIISI}. Tanyakan lewat WhatsApp, konsultasinya gratis.`,
+    },
+  ],
+};
+
+export const programBisnis: Program = {
+  slug: "barista-bisnis-kopi",
+  nama: "Program Barista & Bisnis Kopi",
+  jalur: "Mau buka usaha kopi",
+  ringkas:
+    "Semua materi barista, ditambah cara menyusun konsep, menghitung HPP, memasarkan, dan menjalankan operasional kedai.",
+  deskripsiSeo:
+    "Pelatihan barista dan bisnis kopi untuk calon pemilik kedai dan UMKM: konsep usaha, menu, HPP dan harga jual, branding, pemasaran, dan simulasi operasional.",
+  untuk: [
+    "Calon pemilik kedai",
+    "UMKM kopi",
+    "Barista yang ingin berkembang",
+  ],
+  catatanPeserta:
+    "Tidak perlu latar belakang bisnis. Kamu belajar sambil menyusun rencana usaha kopimu sendiri.",
+  tujuan: "Siap merintis atau memajukan usaha kopi",
+  materi: [
+    "Konsep usaha",
+    "Penyusunan menu",
+    "HPP dan harga jual",
+    "Branding",
+    "Pemasaran",
+    "Simulasi operasional",
+  ],
+  modul: [
+    {
+      judul: "Konsep usaha",
+      isi: [
+        "Model usaha: take away, kafe, atau ruang komunitas",
+        "Segmen pasar dan posisi kedai",
+        "Pembeda utama usahamu",
+      ],
+    },
+    {
+      judul: "Penyusunan menu",
+      isi: [
+        "Standar resep minuman kopi",
+        "Biaya per cangkir",
+        "Efisiensi bahan baku",
+      ],
+    },
+    {
+      judul: "HPP dan harga jual",
+      isi: [
+        "Menghitung HPP",
+        "Menentukan harga jual",
+        "Arus kas dan titik impas (BEP)",
+      ],
+    },
+    {
+      judul: "Operasional kedai",
+      isi: [
+        "Kegiatan harian dan SOP kedai",
+        "Mengatur barista dan sistem shift",
+        "Memilih biji, mesin, dan alat sesuai skala usaha",
+      ],
+    },
+    {
+      judul: "Branding dan pemasaran",
+      isi: ["Konsep visual kedai", "Membangun merek", "Strategi promosi"],
+    },
+    {
+      judul: "Simulasi operasional",
+      isi: [
+        "Simulasi membuka kedai kopi",
+        "Studi kasus bisnis kopi lokal",
+        "Menyusun rencana bisnis ringkas",
+      ],
+    },
+  ],
+  hasil: [
+    "Mampu menjalankan operasional kedai kopi",
+    "Memahami perhitungan biaya dan harga jual",
+    "Punya draf rencana bisnis kopi",
+  ],
+  alat: [
+    "Mesin espresso",
+    "Grinder",
+    "Alat seduh manual",
+    "Kopi dan susu",
+    "Sirup dan bahan minuman",
+    "Template perhitungan usaha",
+  ],
+  catatanAlat:
+    "Alat dan bahan praktik sudah tersedia, jadi kamu tidak perlu membawa sendiri.",
+  foto: {
+    src: fotoMesin,
+    alt: "Tiga peserta memperhatikan pengoperasian mesin espresso, dengan grinder berisi biji kopi di depan",
+    label: "Latihan mesin dan grinder",
+    posisi: "50% 70%",
+  },
+  info: {
+    durasi: PERLU_DIISI,
+    jadwal: PERLU_DIISI,
+    biaya: PERLU_DIISI,
+    lokasiPraktik,
+    mentor: PERLU_DIISI,
+    sertifikat: PERLU_DIISI,
+  },
+  faq: [
+    {
+      tanya: "Saya belum pernah membuat kopi. Bisa ikut?",
+      jawab:
+        "Bisa. Materi dimulai dari pengenalan mesin espresso, teknik ekstraksi, steaming susu, dan standar resep, baru kemudian masuk ke sisi usaha.",
+    },
+    {
+      tanya: "Apakah saya bisa langsung buka usaha setelah program?",
+      jawab:
+        "Kamu dibekali perhitungan HPP, harga jual, simulasi titik impas, SOP operasional, dan draf rencana bisnis. Hasil akhirnya tetap dipengaruhi oleh modal, eksekusi, dan konsistensimu.",
+    },
+    {
+      tanya: "Bagaimana kalau saya belum punya modal?",
+      jawab:
+        "Tidak masalah. Kamu bisa ikut untuk menyiapkan konsep dulu, atau bekerja sebagai barista sambil mengumpulkan modal.",
+    },
+    {
+      tanya: "Apakah cocok kalau saya hanya ingin bekerja?",
+      jawab:
+        "Bisa, karena materi baristanya lengkap dan pemahaman bisnis menjadi nilai tambah. Kalau fokusmu murni bekerja, Program Barista Profesional lebih langsung ke tujuan.",
+    },
+    {
+      tanya: "Berapa biayanya dan kapan jadwalnya?",
+      jawab: `Biaya: ${PERLU_DIISI}. Jadwal: ${PERLU_DIISI}. Tanyakan lewat WhatsApp, konsultasinya gratis.`,
+    },
+  ],
+};
+
+export const semuaProgram = [programBarista, programBisnis];
+
+export function cariProgram(slug: string) {
+  return semuaProgram.find((p) => p.slug === slug);
+}

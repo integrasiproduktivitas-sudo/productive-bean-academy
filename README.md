@@ -1,1 +1,35 @@
-# productive-bean-academy
+# Productive Bean Academy
+
+Situs sekolah barista dan bisnis kopi, bagian dari ekosistem Link Productive.
+Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui.
+
+## Menjalankan
+
+```bash
+npm install
+npm run dev
+```
+
+Versi produksi: `npm run build` lalu `npm start`.
+
+## Mengubah isi
+
+| Yang diubah | File |
+| --- | --- |
+| Kontak, alamat, media sosial, lokasi praktik | `src/config/situs.ts` |
+| Program: materi, alat, biaya, jadwal, mentor, sertifikat, FAQ program | `src/data/program.ts` |
+| FAQ beranda | `src/data/faq.ts` |
+| Alumni | `src/data/alumni.ts` (foto di `src/assets/alumni`) |
+| Galeri | `src/data/galeri.ts` (foto di `src/assets/galeri`) |
+| Pesan otomatis WhatsApp | `src/lib/whatsapp.ts` |
+
+Informasi yang belum pasti memakai `PERLU_DIISI`. Lihat semua yang tersisa:
+
+```bash
+grep -rn "PERLU_DIISI" src/config src/data src/app
+```
+
+## Sebelum tayang
+
+1. Isi `NEXT_PUBLIC_SITE_URL` di hosting, misalnya `https://domainkamu.com`. Dipakai untuk canonical, sitemap, dan structured data.
+2. Ganti semua `PERLU_DIISI`. Setelah biaya dan jadwal pasti, tambahkan `offers` dan `hasCourseInstance` di `src/lib/seo.ts`.

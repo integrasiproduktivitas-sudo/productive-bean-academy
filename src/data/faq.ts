@@ -1,0 +1,39 @@
+import { PERLU_DIISI } from "@/config/situs";
+
+export type TanyaJawab = { tanya: string; jawab: string };
+
+/** FAQ umum di beranda. FAQ tiap program ada di src/data/program.ts */
+export const faqUmum: TanyaJawab[] = [
+  {
+    tanya: "Apakah harus punya pengalaman dulu?",
+    jawab:
+      "Tidak. Kedua program dimulai dari dasar, termasuk pengenalan mesin espresso, grinder, dan alur kerja kedai.",
+  },
+  {
+    tanya: "Program mana yang cocok untuk saya?",
+    jawab:
+      "Pilih Program Barista Profesional kalau tujuanmu bekerja di kedai kopi. Pilih Program Barista & Bisnis Kopi kalau kamu ingin membuka atau mengembangkan usaha, karena ada materi konsep usaha, HPP, pemasaran, dan operasional. Masih ragu? Ceritakan rencanamu lewat WhatsApp.",
+  },
+  {
+    tanya: "Apakah kelasnya langsung praktik?",
+    jawab:
+      "Ya, porsi praktiknya dominan. Peserta memegang alat, mencoba sendiri, lalu mendapat masukan untuk memperbaiki hasilnya.",
+  },
+  {
+    tanya: "Apakah saya harus punya mesin espresso sendiri?",
+    jawab: "Tidak. Kamu tidak wajib punya mesin sendiri untuk mengikuti pelatihan.",
+  },
+  {
+    tanya: "Apakah dijamin dapat kerja setelah lulus?",
+    jawab:
+      "Tidak ada jaminan penempatan kerja. Peserta dibekali keterampilan agar siap melamar, dan kesempatannya bergantung pada kemampuan serta kesiapan masing-masing.",
+  },
+  {
+    tanya: "Di mana lokasi praktiknya?",
+    jawab: `Lokasi praktik: ${PERLU_DIISI}. Alamat di halaman Kontak adalah alamat kantor.`,
+  },
+  {
+    tanya: "Berapa biaya, durasi, dan jadwalnya? Apakah ada sertifikat?",
+    jawab: `Biaya: ${PERLU_DIISI}. Durasi: ${PERLU_DIISI}. Jadwal: ${PERLU_DIISI}. Sertifikat: ${PERLU_DIISI}.`,
+  },
+];

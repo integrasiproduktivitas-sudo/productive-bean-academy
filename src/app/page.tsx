@@ -1,0 +1,201 @@
+import { ArrowDownIcon, CheckIcon, PlusIcon } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Ajakan } from "@/components/ajakan";
+import { DaftarFaq } from "@/components/daftar-faq";
+import { FotoBerlabel } from "@/components/foto-berlabel";
+import { KartuAlumni } from "@/components/kartu-alumni";
+import { TombolWhatsApp } from "@/components/tombol-whatsapp";
+import { Button } from "@/components/ui/button";
+import { situs } from "@/config/situs";
+import { daftarAlumni } from "@/data/alumni";
+import { faqUmum } from "@/data/faq";
+import { galeri, semuaFoto } from "@/data/galeri";
+import { programBarista, programBisnis, semuaProgram } from "@/data/program";
+import { cn, gabung } from "@/lib/utils";
+import { metadataHalaman } from "@/lib/seo";
+
+export const metadata = {
+  ...metadataHalaman(situs.nama, situs.deskripsi, "/"),
+  title: { absolute: `${situs.nama}: sekolah barista dan bisnis kopi` },
+};
+
+const fotoHero = semuaFoto[0];
+const [, , , fotoPortafilter] = galeri[0].foto;
+const [fotoMateri, fotoAlat] = galeri[2].foto;
+
+export default function Beranda() {
+  return (
+    <>
+      <section className="bg-espresso text-krem">
+        <div className="mx-auto grid max-w-[100rem] lg:grid-cols-2">
+          <div className="order-2 flex flex-col justify-center px-[clamp(1.125rem,4vw,2.5rem)] pt-6 pb-8 md:py-14 lg:order-1 lg:min-h-[min(44rem,calc(100svh-4.5rem))] lg:pr-14 lg:pl-[max(2.5rem,calc((100vw-76rem)/2+2.5rem))] min-[100rem]:lg:pl-[14.5rem]">
+            <h1>Belajar kopi lewat praktik, dari dasar sampai siap kerja atau merintis usaha</h1>
+            <p className="mt-3 max-w-[46ch] text-lg text-krem/90 md:mt-5">
+              Pilih tujuanmu, lalu konsultasi gratis lewat WhatsApp.
+            </p>
+            <div className="mt-5 flex flex-col gap-3 sm:max-w-md md:mt-7">
+              {semuaProgram.map((p, i) => (
+                <Button
+                  key={p.slug}
+                  asChild
+                  size="xl"
+                  className={cn(
+                    "h-15 justify-between text-lg",
+                    i === 1 && "bg-krem text-espresso-tua hover:bg-susu",
+                  )}
+                >
+                  <a href={`#${p.slug}`}>
+                    {p.jalur}
+                    <ArrowDownIcon />
+                  </a>
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="relative order-1 aspect-[2/1] lg:order-2 lg:aspect-auto">
+            <Image
+              src={fotoHero.src}
+              alt={fotoHero.alt}
+              fill
+              preload
+              fetchPriority="high"
+              placeholder="blur"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-[50%_36%] lg:object-[50%_62%]"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="judul-jalur">
+        <h2 id="judul-jalur" className="sr-only">Pilih jalurmu</h2>
+        {semuaProgram.map((p, i) => (
+          <div key={p.slug} id={p.slug} className={cn("scroll-mt-18", i === 1 && "bg-kuning text-espresso-tua")}>
+            <div className="wadah grid items-center gap-8 py-14 md:grid-cols-2 md:gap-14 md:py-20">
+              <FotoBerlabel
+                foto={p.foto}
+                rasio="aspect-[4/3] md:aspect-[5/4]"
+                posisi={p.foto.posisi}
+                sizes="(min-width: 1216px) 34rem, (min-width: 768px) 46vw, 92vw"
+                className={cn(i === 1 && "md:order-2 [&_figcaption]:bg-espresso [&_figcaption]:text-krem")}
+              />
+              <div>
+                <p className="mb-2 text-lg font-bold">{p.nama}</p>
+                <h3 className="text-[clamp(1.75rem,1.35rem+1.7vw,2.75rem)] leading-[1.08] font-extrabold tracking-[-0.03em]">
+                  {p.jalur}
+                </h3>
+                <p className="mt-4 text-lg">{p.ringkas}</p>
+                <dl className="mt-5 space-y-3">
+                  <div>
+                    <dt className="font-bold">Cocok untuk</dt>
+                    <dd>{gabung(p.untuk)}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold">Tujuan akhir</dt>
+                    <dd>{p.tujuan}</dd>
+                  </div>
+                </dl>
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <TombolWhatsApp program={p.nama} variant="secondary" />
+                  <Button asChild size="xl" variant="outline" className="border-2 border-espresso bg-transparent shadow-none hover:bg-espresso hover:text-krem">
+                    <Link href={`/program/${p.slug}`}>
+                      Lihat detail<span className="sr-only"> {p.nama}</span>
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section className="seksi">
+        <div className="wadah">
+          <h2 className="max-w-[20ch]">Dasarnya sama, tujuannya yang berbeda</h2>
+          <p className="mt-4 max-w-[60ch] text-lg">
+            Semua materi barista ada di kedua program. Program bisnis menambahkan enam materi untuk
+            menyiapkan usaha.
+          </p>
+          <div className="mt-10 grid items-stretch lg:grid-cols-[1fr_auto_1fr]">
+            <DaftarMateri judul={programBarista.nama} materi={programBarista.materi} className="border-2 border-espresso" />
+            <div className="z-10 mx-auto -my-5 grid size-14 place-items-center self-center rounded-full bg-kuning text-espresso-tua lg:-mx-5 lg:my-0">
+              <PlusIcon className="size-7" strokeWidth={3} aria-hidden="true" />
+              <span className="sr-only">ditambah</span>
+            </div>
+            <DaftarMateri
+              judul="Tambahan di Program Barista & Bisnis Kopi"
+              materi={programBisnis.materi}
+              className="bg-espresso text-krem [&_svg]:text-kuning"
+            />
+          </div>
+          <p className="mt-8">
+            <Link href="/program" className="font-bold underline decoration-kuning decoration-4 underline-offset-6">
+              Bandingkan kedua program dalam tabel
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="seksi bg-espresso text-krem">
+        <div className="wadah">
+          <div className="grid gap-x-14 gap-y-10 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <h2>Belajar, coba sendiri, dinilai, lalu diperbaiki</h2>
+              <p className="mt-4 max-w-[52ch] text-lg text-krem/90">
+                Peserta memegang alatnya langsung dan mendapat masukan di tempat. Ini suasana kelasnya.
+              </p>
+              <FotoBerlabel foto={fotoAlat} rasio="aspect-[4/3]" posisi="50% 60%" sizes="(min-width: 1216px) 40rem, (min-width: 768px) 55vw, 92vw" className="mt-10" />
+            </div>
+            <div className="grid grid-cols-2 content-between gap-4 md:col-span-5 md:grid-cols-1 md:gap-8">
+              <FotoBerlabel foto={fotoMateri} rasio="aspect-square md:aspect-[4/3]" posisi="50% 75%" sizes="(min-width: 768px) 38vw, 46vw" />
+              <FotoBerlabel foto={fotoPortafilter} rasio="aspect-square md:aspect-[4/3]" posisi="50% 42%" sizes="(min-width: 768px) 38vw, 46vw" />
+            </div>
+          </div>
+          <Button asChild size="xl" className="mt-10">
+            <Link href="/galeri">Lihat galeri</Link>
+          </Button>
+        </div>
+      </section>
+
+      <section className="seksi">
+        <div className="wadah">
+          <h2 className="max-w-[22ch]">Dari kelas, mereka lanjut magang di kedai kopi</h2>
+          <div className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-6 lg:gap-10">
+            {daftarAlumni.map((a) => (
+              <KartuAlumni key={a.nama} alumni={a} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="seksi border-t border-espresso/15">
+        <div className="wadah grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+          <h2>Yang sering ditanyakan</h2>
+          <DaftarFaq daftar={faqUmum} />
+        </div>
+      </section>
+
+      <Ajakan
+        judul="Ceritakan tujuanmu, kami bantu pilih programnya"
+        teks="Konsultasinya gratis lewat WhatsApp. Pilih jalurmu dan pesannya sudah kami siapkan."
+      />
+    </>
+  );
+}
+
+function DaftarMateri({ judul, materi, className }: { judul: string; materi: string[]; className?: string }) {
+  return (
+    <div className={cn("rounded-md p-6 pb-9 md:p-10", className)}>
+      <h3 className="text-xl md:text-2xl">{judul}</h3>
+      <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+        {materi.map((m) => (
+          <li key={m} className="flex gap-3">
+            <CheckIcon className="mt-1 size-5 shrink-0" strokeWidth={3} aria-hidden="true" />
+            {m}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
