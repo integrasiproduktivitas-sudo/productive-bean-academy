@@ -25,7 +25,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-espresso/15 bg-krem">
       <div className="wadah flex h-18 items-center justify-between gap-4 xl:gap-6">
-        <Link href="/" className="py-3">
+        <Link href="/" className="py-2">
           <Logo />
         </Link>
 

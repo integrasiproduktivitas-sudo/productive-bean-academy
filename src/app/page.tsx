@@ -9,7 +9,7 @@ import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { AngkaPasar } from "@/components/angka-pasar";
 import { UlasanGoogle } from "@/components/ulasan-google";
 import { Button } from "@/components/ui/button";
-import { situs } from "@/config/situs";
+import { induk, situs } from "@/config/situs";
 import { daftarAlumni } from "@/data/alumni";
 import { faqUmum } from "@/data/faq";
 import { foto } from "@/data/galeri";
@@ -19,7 +19,7 @@ import { metadataHalaman } from "@/lib/seo";
 
 export const metadata = {
   ...metadataHalaman(situs.nama, situs.deskripsi, "/"),
-  title: { absolute: `${situs.nama}: sekolah barista dan bisnis kopi` },
+  title: { absolute: `${situs.nama} by ${induk.nama}: sekolah barista dan bisnis kopi` },
 };
 
 export default function Beranda() {
