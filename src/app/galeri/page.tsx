@@ -8,7 +8,7 @@ import { metadataHalaman } from "@/lib/seo";
 
 export const metadata = metadataHalaman(
   "Galeri latihan dan kegiatan kelas",
-  "Foto asli latihan espresso, manual brew, penggunaan grinder, dan kegiatan kelas di Productive Bean Academy.",
+  "Foto asli latihan espresso, manual brew, hasil minuman, dan kegiatan kelas di Productive Bean Academy.",
   "/galeri",
 );
 
@@ -22,9 +22,9 @@ export default function HalamanGaleri() {
             <h2>{k.judul}</h2>
             <p className="mt-3 text-lg">{k.keterangan}</p>
             {k.foto.length > 0 ? (
-              <div className="mt-8 gap-6 sm:columns-2">
+              <div className="mt-8 columns-2 gap-3 sm:gap-5 lg:columns-3">
                 {k.foto.map((f) => (
-                  <FotoBerlabel key={f.label} foto={f} sizes="(min-width: 1216px) 35rem, (min-width: 640px) 46vw, 92vw" className="mb-6 break-inside-avoid" />
+                  <FotoBerlabel key={f.label} foto={f} sizes="(min-width: 1216px) 24rem, (min-width: 1024px) 31vw, 46vw" className="mb-3 break-inside-avoid sm:mb-5 max-sm:[&_figcaption]:bottom-3 max-sm:[&_figcaption]:-left-1 max-sm:[&_figcaption]:pl-2.5 max-sm:[&_figcaption]:text-[0.8125rem]" />
                 ))}
               </div>
             ) : (

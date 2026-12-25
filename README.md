@@ -20,6 +20,8 @@ Versi produksi: `npm run build` lalu `npm start`.
 | Program: materi, alat, biaya, jadwal, mentor, sertifikat, FAQ program | `src/data/program.ts` |
 | FAQ beranda | `src/data/faq.ts` |
 | Alumni | `src/data/alumni.ts` (foto di `src/assets/alumni`) |
+| Testimoni dan nilai Google | `src/data/ulasan.ts` |
+| Kolase beranda | `src/components/kolase-hero.tsx` |
 | Galeri | `src/data/galeri.ts` (foto di `src/assets/galeri`) |
 | Pesan otomatis WhatsApp | `src/lib/whatsapp.ts` |
 

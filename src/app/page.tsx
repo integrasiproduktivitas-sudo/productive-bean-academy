@@ -1,16 +1,17 @@
 import { ArrowDownIcon, CheckIcon, PlusIcon } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { Ajakan } from "@/components/ajakan";
 import { DaftarFaq } from "@/components/daftar-faq";
 import { FotoBerlabel } from "@/components/foto-berlabel";
 import { KartuAlumni } from "@/components/kartu-alumni";
+import { KolaseHero } from "@/components/kolase-hero";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
+import { UlasanGoogle } from "@/components/ulasan-google";
 import { Button } from "@/components/ui/button";
 import { situs } from "@/config/situs";
 import { daftarAlumni } from "@/data/alumni";
 import { faqUmum } from "@/data/faq";
-import { galeri, semuaFoto } from "@/data/galeri";
+import { foto } from "@/data/galeri";
 import { programBarista, programBisnis, semuaProgram } from "@/data/program";
 import { cn, gabung } from "@/lib/utils";
 import { metadataHalaman } from "@/lib/seo";
@@ -19,10 +20,6 @@ export const metadata = {
   ...metadataHalaman(situs.nama, situs.deskripsi, "/"),
   title: { absolute: `${situs.nama}: sekolah barista dan bisnis kopi` },
 };
-
-const fotoHero = semuaFoto[0];
-const [, , , fotoPortafilter] = galeri[0].foto;
-const [fotoMateri, fotoAlat] = galeri[2].foto;
 
 export default function Beranda() {
   return (
@@ -53,18 +50,7 @@ export default function Beranda() {
               ))}
             </div>
           </div>
-          <div className="relative order-1 aspect-[2/1] lg:order-2 lg:aspect-auto">
-            <Image
-              src={fotoHero.src}
-              alt={fotoHero.alt}
-              fill
-              preload
-              fetchPriority="high"
-              placeholder="blur"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[50%_36%] lg:object-[50%_62%]"
-            />
-          </div>
+          <KolaseHero className="order-1 aspect-[2/1] lg:order-2 lg:aspect-auto" />
         </div>
       </section>
 
@@ -145,11 +131,11 @@ export default function Beranda() {
               <p className="mt-4 max-w-[52ch] text-lg text-krem/90">
                 Peserta memegang alatnya langsung dan mendapat masukan di tempat. Ini suasana kelasnya.
               </p>
-              <FotoBerlabel foto={fotoAlat} rasio="aspect-[4/3]" posisi="50% 60%" sizes="(min-width: 1216px) 40rem, (min-width: 768px) 55vw, 92vw" className="mt-10" />
+              <FotoBerlabel foto={foto.kenalAlat} rasio="aspect-[4/3]" posisi="50% 60%" sizes="(min-width: 1216px) 40rem, (min-width: 768px) 55vw, 92vw" className="mt-10" />
             </div>
             <div className="grid grid-cols-2 content-between gap-4 md:col-span-5 md:grid-cols-1 md:gap-8">
-              <FotoBerlabel foto={fotoMateri} rasio="aspect-square md:aspect-[4/3]" posisi="50% 75%" sizes="(min-width: 768px) 38vw, 46vw" />
-              <FotoBerlabel foto={fotoPortafilter} rasio="aspect-square md:aspect-[4/3]" posisi="50% 42%" sizes="(min-width: 768px) 38vw, 46vw" />
+              <FotoBerlabel foto={foto.materi} rasio="aspect-square md:aspect-[4/3]" posisi="50% 75%" sizes="(min-width: 768px) 38vw, 46vw" />
+              <FotoBerlabel foto={foto.portafilter} rasio="aspect-square md:aspect-[4/3]" posisi="50% 42%" sizes="(min-width: 768px) 38vw, 46vw" />
             </div>
           </div>
           <Button asChild size="xl" className="mt-10">
@@ -169,7 +155,9 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section className="seksi border-t border-espresso/15">
+      <UlasanGoogle judul="Kata peserta di Google" batas={6} />
+
+      <section className="seksi">
         <div className="wadah grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
           <h2>Yang sering ditanyakan</h2>
           <DaftarFaq daftar={faqUmum} />

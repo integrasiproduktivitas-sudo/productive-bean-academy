@@ -1,6 +1,7 @@
 import { Ajakan } from "@/components/ajakan";
 import { KartuAlumni } from "@/components/kartu-alumni";
 import { KepalaHalaman } from "@/components/kepala-halaman";
+import { UlasanGoogle } from "@/components/ulasan-google";
 import { Button } from "@/components/ui/button";
 import { sosial } from "@/config/situs";
 import { alumniVideo, daftarAlumni } from "@/data/alumni";
@@ -28,6 +29,7 @@ export default function HalamanAlumni() {
           ))}
         </div>
       </section>
+      <UlasanGoogle judul="Kata peserta di Google" />
       {youtube && (
         <section className="seksi bg-espresso text-krem">
           <div className="wadah flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">

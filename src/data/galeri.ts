@@ -3,8 +3,24 @@ import manualBrew from "@/assets/galeri/latihan-manual-brew.jpg";
 import espresso from "@/assets/galeri/latihan-espresso.jpg";
 import mesin from "@/assets/galeri/latihan-grinder-mesin.jpg";
 import portafilter from "@/assets/galeri/latihan-portafilter.jpg";
+import tuang from "@/assets/galeri/latihan-tuang-manual-brew.jpg";
+import dripper from "@/assets/galeri/latihan-siapkan-dripper.jpg";
+import seduh from "@/assets/galeri/latihan-seduh-didampingi.jpg";
+import tuangan from "@/assets/galeri/latihan-atur-tuangan.jpg";
+import mesinEspresso from "@/assets/galeri/latihan-mesin-espresso.jpg";
+import timbang from "@/assets/galeri/latihan-timbang-espresso.jpg";
+import racik from "@/assets/galeri/latihan-racik-minuman.jpg";
+import foam from "@/assets/galeri/latihan-tambah-foam.jpg";
+import matcha from "@/assets/galeri/latihan-matcha.jpg";
+import duaGelas from "@/assets/galeri/minuman-dua-gelas.jpg";
+import berlapis from "@/assets/galeri/minuman-kopi-susu-berlapis.jpg";
+import krim from "@/assets/galeri/minuman-krim.jpg";
+import hasilPeserta from "@/assets/galeri/minuman-hasil-peserta.jpg";
+import kopiSusuPeserta from "@/assets/galeri/minuman-kopi-susu-peserta.jpg";
 import materi from "@/assets/galeri/kelas-materi.jpg";
 import kenalAlat from "@/assets/galeri/kelas-kenal-alat.jpg";
+import contohRacikan from "@/assets/galeri/kelas-contoh-racikan.jpg";
+import mejaPanjang from "@/assets/galeri/kelas-meja-panjang.jpg";
 
 export type Foto = { src: StaticImageData; alt: string; label: string };
 export type KelompokGaleri = {
@@ -16,35 +32,150 @@ export type KelompokGaleri = {
 
 /**
  * Cara menambah foto: simpan file di src/assets/galeri, import di atas,
- * lalu tambahkan ke kelompok yang sesuai. Kelompok kosong menampilkan "[PERLU DIISI]".
+ * tambahkan ke daftar `foto`, lalu masukkan ke kelompok yang sesuai.
+ * Kelompok kosong menampilkan "[PERLU DIISI]".
+ *
+ * Sumber: situs Link Productive dan foto pengulas di halaman Google Maps akademi.
  */
+export const foto = {
+  manualBrew: {
+    src: manualBrew,
+    alt: "Peserta menakar kopi untuk manual brew, dengan ketel, penggiling tangan, dan dripper V60 di meja",
+    label: "Manual brew",
+  },
+  mesin: {
+    src: mesin,
+    alt: "Tiga peserta memperhatikan pengoperasian mesin espresso, dengan grinder berisi biji kopi di depan",
+    label: "Mesin dan grinder",
+  },
+  espresso: {
+    src: espresso,
+    alt: "Peserta bercelemek memegang portafilter berisi bubuk kopi di samping grinder dan tamper",
+    label: "Latihan espresso",
+  },
+  portafilter: {
+    src: portafilter,
+    alt: "Peserta berhijab dan bercelemek menunjukkan portafilter di belakang grinder",
+    label: "Mengenal portafilter",
+  },
+  tuang: {
+    src: tuang,
+    alt: "Peserta menuang air dari ketel ke dripper di atas timbangan, didampingi orang bercelemek akademi",
+    label: "Menuang air",
+  },
+  dripper: {
+    src: dripper,
+    alt: "Peserta menyiapkan dripper dan kertas saring di atas timbangan digital",
+    label: "Menyiapkan dripper",
+  },
+  seduh: {
+    src: seduh,
+    alt: "Peserta mengangkat ketel hitam di dekat dripper berisi bubuk kopi, dengan pendamping di sebelahnya",
+    label: "Menyeduh",
+  },
+  tuangan: {
+    src: tuangan,
+    alt: "Peserta memegang ketel sambil memperhatikan tuangan ke dripper, dengan pendamping di belakangnya",
+    label: "Mengatur tuangan",
+  },
+  mesinEspresso: {
+    src: mesinEspresso,
+    alt: "Peserta berbaju merah muda mengoperasikan mesin espresso, diperhatikan pendamping bercelemek",
+    label: "Mesin espresso",
+  },
+  timbang: {
+    src: timbang,
+    alt: "Peserta memakai timbangan digital di samping mesin espresso, tamper, dan grinder",
+    label: "Menimbang kopi",
+  },
+  racik: {
+    src: racik,
+    alt: "Seorang berkemeja kotak-kotak menakar bahan minuman di belakang grinder",
+    label: "Menakar bahan",
+  },
+  foam: {
+    src: foam,
+    alt: "Peserta menyendok busa susu dari gelas takar ke gelas minuman",
+    label: "Menambah busa susu",
+  },
+  matcha: {
+    src: matcha,
+    alt: "Mangkuk matcha dengan pengocok bambu di meja kayu, dikelilingi alat latihan",
+    label: "Meracik matcha",
+  },
+  duaGelas: {
+    src: duaGelas,
+    alt: "Dua gelas minuman berbusa susu dengan taburan cokelat, dilihat dari atas",
+    label: "Taburan di atas busa",
+  },
+  berlapis: {
+    src: berlapis,
+    alt: "Es kopi susu berlapis dengan krim putih dan taburan cokelat di meja kayu",
+    label: "Es kopi susu",
+  },
+  krim: {
+    src: krim,
+    alt: "Minuman dingin dengan krim dan taburan cokelat di samping modul pelatihan",
+    label: "Krim dan taburan",
+  },
+  hasilPeserta: {
+    src: hasilPeserta,
+    alt: "Peserta berhijab cokelat tersenyum sambil menunjukkan segelas minuman berlapis",
+    label: "Hasil latihan",
+  },
+  kopiSusuPeserta: {
+    src: kopiSusuPeserta,
+    alt: "Peserta berhijab hijau tersenyum dan menunjuk gelas kopi susu di tangannya",
+    label: "Siap dicicipi",
+  },
+  materi: {
+    src: materi,
+    alt: "Lima orang duduk mengelilingi meja, membaca modul di depan layar materi",
+    label: "Belajar materi",
+  },
+  kenalAlat: {
+    src: kenalAlat,
+    alt: "Peserta mengamati bubuk kopi di sekitar timbangan dan lembar materi peralatan",
+    label: "Mengenal alat",
+  },
+  contohRacikan: {
+    src: contohRacikan,
+    alt: "Pendamping bercelemek menuang bahan ke gelas di meja bar, dengan peserta di sebelahnya",
+    label: "Contoh racikan",
+  },
+  mejaPanjang: {
+    src: mejaPanjang,
+    alt: "Peserta berkumpul di sekitar meja panjang berisi gelas dan peralatan kopi",
+    label: "Praktik bersama",
+  },
+} satisfies Record<string, Foto>;
+
 export const galeri: KelompokGaleri[] = [
   {
     id: "latihan",
     judul: "Latihan",
     keterangan: "Mencoba alat satu per satu, dari grinder sampai manual brew.",
     foto: [
-      {
-        src: manualBrew,
-        alt: "Peserta menakar kopi untuk manual brew, dengan ketel, penggiling tangan, dan dripper V60 di meja",
-        label: "Manual brew",
-      },
-      {
-        src: mesin,
-        alt: "Tiga peserta memperhatikan pengoperasian mesin espresso, dengan grinder berisi biji kopi di depan",
-        label: "Mesin dan grinder",
-      },
-      {
-        src: espresso,
-        alt: "Peserta bercelemek memegang portafilter berisi bubuk kopi di samping grinder dan tamper",
-        label: "Latihan espresso",
-      },
-      {
-        src: portafilter,
-        alt: "Peserta berhijab dan bercelemek menunjukkan portafilter di belakang grinder",
-        label: "Mengenal portafilter",
-      },
+      foto.tuang,
+      foto.mesinEspresso,
+      foto.manualBrew,
+      foto.seduh,
+      foto.mesin,
+      foto.tuangan,
+      foto.espresso,
+      foto.timbang,
+      foto.portafilter,
+      foto.dripper,
+      foto.matcha,
+      foto.foam,
+      foto.racik,
     ],
+  },
+  {
+    id: "minuman",
+    judul: "Hasil minuman",
+    keterangan: "Minuman dari meja latihan, difoto oleh pesertanya.",
+    foto: [foto.berlapis, foto.hasilPeserta, foto.duaGelas, foto.kopiSusuPeserta, foto.krim],
   },
   {
     id: "latte-art",
@@ -55,20 +186,7 @@ export const galeri: KelompokGaleri[] = [
   {
     id: "kelas",
     judul: "Kegiatan kelas",
-    keterangan: "Membahas materi sebelum kembali ke meja praktik.",
-    foto: [
-      {
-        src: materi,
-        alt: "Lima orang duduk mengelilingi meja, membaca modul di depan layar materi",
-        label: "Belajar materi",
-      },
-      {
-        src: kenalAlat,
-        alt: "Peserta mengamati bubuk kopi di sekitar timbangan dan lembar materi peralatan",
-        label: "Mengenal alat",
-      },
-    ],
+    keterangan: "Membahas materi, melihat contoh, lalu kembali ke meja praktik.",
+    foto: [foto.mejaPanjang, foto.materi, foto.contohRacikan, foto.kenalAlat],
   },
 ];
-
-export const semuaFoto = galeri.flatMap((k) => k.foto);
