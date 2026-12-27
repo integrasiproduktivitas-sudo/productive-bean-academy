@@ -9,8 +9,8 @@ export const manfaatPeserta = [
   { judul: "Tempat bertanya setelah kelas", isi: "Konsultasi 7 hari di paket Basic, 30 hari di Intensive, dan mentoring lanjutan di Business Launch." },
 ];
 
-/** Keuntungan khusus alumni, disetujui pemilik 27 Desember 2026. Besar potongan belum ditentukan. */
-const HARGA_KHUSUS = "Harga khusus alumni";
+/** Keuntungan khusus alumni, disetujui pemilik 27 Desember 2026. Potongan 10% ditetapkan pemilik. */
+const HARGA_KHUSUS = "Potongan 10% untuk alumni";
 const DIDAHULUKAN = "Alumni didahulukan saat pendaftaran dibuka";
 
 function unit(nama: string, isi: string, { judul = nama, khusus }: { judul?: string; khusus?: string } = {}) {
@@ -43,4 +43,4 @@ export const manfaatAlumni = [
 ];
 
 export const catatanAlumni =
-  "Layanan di luar paket pelatihan punya syarat, seleksi, dan biaya masing-masing. Tanyakan besar harga khusus alumni ke admin. Alumni yang didahulukan tetap mengikuti seleksi. Pekerjaan dan pendanaan tidak dijamin.";
+  "Layanan di luar paket pelatihan punya syarat, seleksi, dan biaya masing-masing. Tanyakan cara memakai potongan alumni ke admin. Alumni yang didahulukan tetap mengikuti seleksi. Pekerjaan dan pendanaan tidak dijamin.";

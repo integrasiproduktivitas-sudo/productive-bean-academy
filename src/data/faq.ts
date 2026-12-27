@@ -36,7 +36,7 @@ export const faqUmum: TanyaJawab[] = [
   {
     tanya: "Apa manfaatnya setelah jadi alumni?",
     jawab:
-      "Kamu bergabung di grup alumni dan terhubung dengan ekosistem Link Productive. Untuk bekerja, ada LP Career Ready yang membantu CV dan latihan wawancara. Untuk usaha, ada LP Inkubator Bisnis, Brand Siap, Pelataran UMKM, dan Link Productive Capital. Alumni mendapat harga khusus di LP Career Ready, Cuan Creator Academy, dan Brand Siap, serta didahulukan saat pendaftaran LP Inkubator Bisnis dibuka. Tiap layanan tetap punya syarat, seleksi, dan biayanya sendiri.",
+      "Kamu bergabung di grup alumni dan terhubung dengan ekosistem Link Productive. Untuk bekerja, ada LP Career Ready yang membantu CV dan latihan wawancara. Untuk usaha, ada LP Inkubator Bisnis, Brand Siap, Pelataran UMKM, dan Link Productive Capital. Alumni mendapat potongan 10% di LP Career Ready, Cuan Creator Academy, dan Brand Siap, serta didahulukan saat pendaftaran LP Inkubator Bisnis dibuka. Tiap layanan tetap punya syarat, seleksi, dan biayanya sendiri.",
   },
   {
     tanya: "Apakah dijamin dapat kerja setelah lulus?",
