@@ -19,6 +19,7 @@ Versi produksi: `npm run build` lalu `npm start`.
 | Kontak, alamat, media sosial, lokasi praktik | `src/config/situs.ts` |
 | Program: materi, alat, paket, biaya, jadwal, mentor, sertifikat, FAQ program | `src/data/program.ts` |
 | FAQ beranda | `src/data/faq.ts` |
+| Foto (versi kecilnya dibuat otomatis saat build) | `src/assets` |
 | Angka peluang, gaji, modal, dan sumbernya | `src/data/peluang.ts` |
 | Alumni | `src/data/alumni.ts` (foto di `src/assets/alumni`) |
 | Testimoni dan nilai Google | `src/data/ulasan.ts` |

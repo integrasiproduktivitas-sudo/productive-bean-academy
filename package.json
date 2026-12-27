@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "foto": "node scripts/buat-foto.mjs",
+    "predev": "npm run foto",
     "dev": "next dev",
+    "prebuild": "npm run foto",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

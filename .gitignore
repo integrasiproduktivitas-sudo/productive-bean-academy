@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# foto kecil, dibuat otomatis oleh scripts/buat-foto.mjs
+/public/foto/
