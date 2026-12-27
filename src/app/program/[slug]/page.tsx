@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Ajakan } from "@/components/ajakan";
 import { DaftarFaq } from "@/components/daftar-faq";
 import { JsonLd } from "@/components/json-ld";
+import { ManfaatAlumni } from "@/components/manfaat";
 import { Magang } from "@/components/magang";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import {
@@ -147,6 +148,16 @@ export default async function DetailProgram({ params }: PageProps<"/program/[slu
       <section id="magang" className="seksi scroll-mt-10 bg-susu">
         <div className="wadah">
           <Magang program={p} />
+        </div>
+      </section>
+
+      <section className="seksi bg-white">
+        <div className="wadah">
+          <h2 className="max-w-[24ch]">{bisnis ? "Setelah lulus, usahamu tidak jalan sendirian" : "Setelah lulus, kamu tetap punya tempat bertanya"}</h2>
+          <p className="mt-4 mb-8 max-w-[60ch] text-lg">
+            Sebagai alumni, kamu terhubung dengan layanan lain di ekosistem Link Productive.
+          </p>
+          <ManfaatAlumni program={p.slug} />
         </div>
       </section>
 

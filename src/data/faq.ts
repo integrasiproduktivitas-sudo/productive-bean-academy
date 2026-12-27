@@ -34,6 +34,11 @@ export const faqUmum: TanyaJawab[] = [
       "Ada, di Rata Coffee, coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Magang 7 hari termasuk di paket Intensive (Program Barista Profesional), dan 14 hari di paket Business Launch (Program Barista & Bisnis Kopi). Magang ini untuk menambah pengalaman, bukan jaminan diterima kerja.",
   },
   {
+    tanya: "Apa manfaatnya setelah jadi alumni?",
+    jawab:
+      "Kamu bergabung di grup alumni dan terhubung dengan ekosistem Link Productive. Untuk bekerja, ada LP Career Ready yang membantu CV dan latihan wawancara. Untuk usaha, ada LP Inkubator Bisnis, Brand Siap, Pelataran UMKM, dan Link Productive Capital. Tiap layanan punya syarat dan biayanya sendiri.",
+  },
+  {
     tanya: "Apakah dijamin dapat kerja setelah lulus?",
     jawab:
       "Tidak ada jaminan penempatan kerja. Peserta dibekali keterampilan agar siap melamar, dan kesempatannya bergantung pada kemampuan serta kesiapan masing-masing.",

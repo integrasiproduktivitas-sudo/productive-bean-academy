@@ -77,7 +77,10 @@ export default function HalamanTentangKontak() {
           ))}
           <h2 className="mt-20 max-w-[24ch] md:mt-28">Mitra yang bekerja bersama Link Productive</h2>
           <p className="mt-4 max-w-[62ch] text-lg">
-            Jaringan {induk.nama} mencakup industri, pemerintah, dan lembaga keuangan. Ini sebagian mitranya.
+            Jaringan {induk.nama} mencakup industri, pemerintah, kampus, koperasi, dan lembaga keuangan.
+            Pada 2025, produk UMKM peserta Inkubator Bisnis Provinsi Banten masuk ke koperasi, hotel, dan retail
+            setelah dipertemukan dengan calon pembeli. Kalau kamu membuka usaha kopi, kamu bisa mendaftar program
+            seperti ini saat dibuka. Kerja sama ini bukan jalur penerimaan kerja.
           </p>
           <DindingLogo daftar={mitra} className="mt-10 grid-cols-3 md:grid-cols-5 lg:grid-cols-7" />
           <p className="mt-12">

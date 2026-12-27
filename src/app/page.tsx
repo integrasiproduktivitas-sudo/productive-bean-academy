@@ -2,11 +2,11 @@ import { ArrowDownIcon, CheckIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { Ajakan } from "@/components/ajakan";
 import { DaftarFaq } from "@/components/daftar-faq";
-import { DindingLogo } from "@/components/dinding-logo";
 import { FotoBerlabel } from "@/components/foto-berlabel";
 import { KartuAlumni } from "@/components/kartu-alumni";
 import { Magang } from "@/components/magang";
 import { KelasGratis } from "@/components/kelas-gratis";
+import { ManfaatAlumni, ManfaatPeserta } from "@/components/manfaat";
 import { KolaseHero } from "@/components/kolase-hero";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { AngkaPasar } from "@/components/angka-pasar";
@@ -190,16 +190,19 @@ export default function Beranda() {
 
       <UlasanGoogle judul="Kata peserta di Google" batas={6} />
 
-      <section className="seksi bg-white">
+      <section id="manfaat" className="seksi scroll-mt-10 bg-white">
         <div className="wadah">
-          <h2 className="max-w-[24ch]">Belajar di dalam jaringan usaha Link Productive</h2>
-          <p className="mt-4 max-w-[60ch] text-lg">
-            Link Productive membangun {semuaUnit.length} layanan dan usaha yang saling terhubung, dari akademi,
-            konsultasi, dan pendanaan sampai kedai kopi. {situs.nama} adalah salah satunya.
+          <h2 className="max-w-[26ch]">Yang kamu dapat, dari hari pertama sampai jadi alumni</h2>
+          <p className="mt-4 max-w-[62ch] text-lg">
+            {situs.nama} terhubung dengan {semuaUnit.length - 1} layanan dan usaha lain di jaringan {induk.nama}.
+            Jadi setelah kelas selesai, kamu tahu harus melangkah ke mana.
           </p>
-          <DindingLogo daftar={semuaUnit} className="mt-10 grid-cols-3 md:mt-14 md:grid-cols-4 lg:grid-cols-6" />
-          <Button asChild size="xl" className="mt-12 w-full sm:w-auto">
-            <Link href="/tentang-kontak#ekosistem">Kenali ekosistem dan mitranya</Link>
+          <h3 className="mt-12 mb-6 text-2xl">Selama jadi peserta</h3>
+          <ManfaatPeserta />
+          <h3 className="mt-16 mb-6 text-2xl">Setelah jadi alumni</h3>
+          <ManfaatAlumni />
+          <Button asChild size="xl" className="mt-10 w-full sm:w-auto">
+            <Link href="/tentang-kontak#ekosistem">Lihat semua ekosistem dan mitra</Link>
           </Button>
         </div>
       </section>
