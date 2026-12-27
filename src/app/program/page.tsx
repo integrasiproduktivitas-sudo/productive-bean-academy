@@ -64,7 +64,8 @@ export default function HalamanProgram() {
                 <Baris key={m} judul={m} nilai={(p) => p === programBisnis} />
               ))}
               <JudulGrup>Pelaksanaan</JudulGrup>
-              <Baris judul="Paket" nilai={(p) => gabung(p.paket.map((k) => k.nama))} />
+              <Baris judul="Magang" nilai={(p) => p.magang.singkat} />
+              <Baris judul="Paket" nilai={(p) => p.paket.map((k) => k.nama).join(", ")} />
               {(Object.keys(labelInfo) as (keyof Program["info"])[]).map((k) => (
                 <Baris key={k} judul={labelInfo[k]} nilai={(p) => p.info[k]} />
               ))}

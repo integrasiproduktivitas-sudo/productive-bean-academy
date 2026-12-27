@@ -18,6 +18,8 @@ export type Program = {
   untuk: string[];
   catatanPeserta: string;
   tujuan: string;
+  /** Magang di Rata Coffee: `singkat` untuk kartu dan tabel, `rinci` untuk bagian magang */
+  magang: { singkat: string; rinci: string };
   /** Materi yang hanya ada di program ini (dipakai di beranda dan tabel) */
   materi: string[];
   modul: Modul[];
@@ -60,6 +62,10 @@ export const programBarista: Program = {
   catatanPeserta:
     "Belum pernah menyentuh mesin espresso tidak masalah. Yang dibutuhkan adalah niat belajar dan kesiapan untuk praktik.",
   tujuan: "Siap melamar kerja sebagai barista",
+  magang: {
+    singkat: "Bisa lanjut magang di Rata Coffee",
+    rinci: "Setelah menyelesaikan materi, kamu bisa lanjut magang. Tanyakan ketentuan dan jadwal magangnya saat konsultasi.",
+  },
   materi: [
     "Dasar kopi dan espresso",
     "Kalibrasi grinder",
@@ -185,6 +191,11 @@ export const programBarista: Program = {
   },
   faq: [
     {
+      tanya: "Apakah ada magangnya?",
+      jawab:
+        "Ada. Setelah menyelesaikan materi, kamu bisa lanjut magang di Rata Coffee, coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Tanyakan ketentuan dan jadwalnya saat konsultasi.",
+    },
+    {
       tanya: "Apakah saya benar-benar memegang mesin espresso?",
       jawab:
         "Ya. Peserta tidak hanya melihat demo, tetapi ikut mengoperasikan mesin espresso dan belajar memperbaiki hasil shot.",
@@ -238,6 +249,10 @@ export const programBisnis: Program = {
   catatanPeserta:
     "Tidak perlu latar belakang bisnis. Kamu belajar sambil menyusun rencana usaha kopimu sendiri.",
   tujuan: "Siap merintis atau memajukan usaha kopi",
+  magang: {
+    singkat: "Di Rata Coffee, untuk paket Business Launch",
+    rinci: "Termasuk di paket Business Launch: 5–14 hari, dengan surat rekomendasi magang.",
+  },
   materi: [
     "Konsep usaha",
     "Penyusunan menu",
@@ -328,7 +343,7 @@ export const programBisnis: Program = {
       kuota: "Maksimal 8–10 peserta",
       isi: [
         "Semua yang ada di paket Professional",
-        "Magang 5–14 hari di kedai kopi mitra, dengan surat rekomendasi magang",
+        "Magang 5–14 hari di Rata Coffee, dengan surat rekomendasi magang",
         "Rencana bisnis ditinjau mentor",
         "Pendampingan menyiapkan usaha dan mentoring lanjutan setelah kelas",
         "Cocok kalau kamu berencana buka usaha dalam 1–3 bulan",
@@ -346,6 +361,11 @@ export const programBisnis: Program = {
     sertifikat: "Sertifikat Program Barista & Bisnis Kopi",
   },
   faq: [
+    {
+      tanya: "Apakah ada magangnya?",
+      jawab:
+        "Ada di paket Business Launch: 5–14 hari di Rata Coffee, coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Kamu juga mendapat surat rekomendasi magang.",
+    },
     {
       tanya: "Saya belum pernah membuat kopi. Bisa ikut?",
       jawab:

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Ajakan } from "@/components/ajakan";
 import { DaftarFaq } from "@/components/daftar-faq";
 import { JsonLd } from "@/components/json-ld";
+import { Magang } from "@/components/magang";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import {
   cariProgram,
@@ -138,7 +139,13 @@ export default async function DetailProgram({ params }: PageProps<"/program/[slu
         <InfoProgram p={p} />
       </div>
 
-      <section className="seksi border-t border-espresso/15">
+      <section id="magang" className="seksi scroll-mt-10 bg-susu">
+        <div className="wadah">
+          <Magang program={p} />
+        </div>
+      </section>
+
+      <section className="seksi">
         <div className="wadah grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
           <div>
             <h2>Pertanyaan tentang program ini</h2>

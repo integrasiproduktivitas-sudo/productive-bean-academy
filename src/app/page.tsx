@@ -4,6 +4,7 @@ import { Ajakan } from "@/components/ajakan";
 import { DaftarFaq } from "@/components/daftar-faq";
 import { FotoBerlabel } from "@/components/foto-berlabel";
 import { KartuAlumni } from "@/components/kartu-alumni";
+import { Magang } from "@/components/magang";
 import { KolaseHero } from "@/components/kolase-hero";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { AngkaPasar } from "@/components/angka-pasar";
@@ -82,6 +83,12 @@ export default function Beranda() {
                     <dt className="font-bold">Tujuan akhir</dt>
                     <dd>{p.tujuan}</dd>
                   </div>
+                  <div>
+                    <dt className="font-bold">Magang</dt>
+                    <dd>
+                      <a href="#magang" className="inline-block py-1 underline underline-offset-4">{p.magang.singkat}</a>
+                    </dd>
+                  </div>
                 </dl>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <TombolWhatsApp program={p.nama} variant="secondary" />
@@ -155,9 +162,10 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section className="seksi">
+      <section id="magang" className="seksi scroll-mt-10">
         <div className="wadah">
-          <h2 className="max-w-[22ch]">Dari kelas, mereka lanjut magang di kedai kopi</h2>
+          <Magang />
+          <h2 className="mt-20 max-w-[22ch] md:mt-28">Mereka sudah magang di Rata Coffee</h2>
           <div className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-6 lg:gap-10">
             {daftarAlumni.slice(0, 3).map((a) => (
               <KartuAlumni key={a.nama} alumni={a} />

@@ -24,6 +24,11 @@ export const faqUmum: TanyaJawab[] = [
     jawab: "Tidak. Kamu tidak wajib punya mesin sendiri untuk mengikuti pelatihan.",
   },
   {
+    tanya: "Apakah ada program magang?",
+    jawab:
+      "Ada, di Rata Coffee, coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Peserta Program Barista Profesional bisa lanjut magang setelah materi selesai. Di Program Barista & Bisnis Kopi, magang 5–14 hari termasuk di paket Business Launch. Magang ini untuk menambah pengalaman, bukan jaminan diterima kerja.",
+  },
+  {
     tanya: "Apakah dijamin dapat kerja setelah lulus?",
     jawab:
       "Tidak ada jaminan penempatan kerja. Peserta dibekali keterampilan agar siap melamar, dan kesempatannya bergantung pada kemampuan serta kesiapan masing-masing.",
