@@ -35,6 +35,11 @@ export function ManfaatAlumni({ program }: { program?: string }) {
                   <div>
                     <p className="font-bold">{m.judul}</p>
                     <p className="mt-0.5">{m.isi}</p>
+                    {m.khusus && (
+                      <p className="mt-2 inline-block rounded-md bg-kuning px-2.5 py-1 text-[0.9375rem] leading-snug font-bold text-espresso-tua">
+                        {m.khusus}
+                      </p>
+                    )}
                   </div>
                 </li>
               ))}
