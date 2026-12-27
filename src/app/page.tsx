@@ -7,6 +7,7 @@ import { KartuAlumni } from "@/components/kartu-alumni";
 import { Magang } from "@/components/magang";
 import { KelasGratis } from "@/components/kelas-gratis";
 import { ManfaatAlumni, ManfaatPeserta } from "@/components/manfaat";
+import { Mitra } from "@/components/mitra";
 import { KolaseHero } from "@/components/kolase-hero";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { AngkaPasar } from "@/components/angka-pasar";
@@ -122,6 +123,14 @@ export default function Beranda() {
           <ManfaatPeserta />
           <h3 className="mt-16 mb-6 text-2xl">Setelah jadi alumni</h3>
           <ManfaatAlumni />
+          <h3 className="mt-16 text-2xl">Jaringan yang bisa membuka peluang usahamu</h3>
+          <p className="mt-3 mb-10 max-w-[62ch]">
+            {induk.nama} sudah bekerja sama dengan instansi dan perusahaan ini. Kalau usahamu ikut program
+            inkubatornya, kamu dipertemukan dengan calon pembeli. Contohnya pada 2025, produk UMKM peserta
+            Inkubator Bisnis Provinsi Banten masuk ke koperasi, hotel, dan retail. Logo di bawah bukan daftar
+            pembeli atau jalur penerimaan kerja.
+          </p>
+          <Mitra />
         </div>
       </section>
 

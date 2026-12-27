@@ -22,6 +22,7 @@ Versi produksi: `npm run build` lalu `npm start`.
 | Foto (versi kecilnya dibuat otomatis saat build) | `src/assets` |
 | Kelas gratis | `src/data/kelas-gratis.ts` |
 | Manfaat peserta dan alumni | `src/data/manfaat.ts` (logo di `src/assets/logo`) |
+| Logo mitra | `src/data/mitra.ts` |
 | Tempat magang (Rata Coffee) | `src/data/magang.ts` |
 | Angka peluang, gaji, modal, dan sumbernya | `src/data/peluang.ts` |
 | Alumni | `src/data/alumni.ts` (foto di `src/assets/alumni`) |
