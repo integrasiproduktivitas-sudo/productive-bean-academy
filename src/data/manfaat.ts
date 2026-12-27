@@ -43,4 +43,4 @@ export const manfaatAlumni = [
 ];
 
 export const catatanAlumni =
-  "Layanan di luar paket pelatihan punya syarat, seleksi, dan biaya masing-masing. Tanyakan cara memakai potongan alumni ke admin. Alumni yang didahulukan tetap mengikuti seleksi. Pekerjaan dan pendanaan tidak dijamin.";
+  "Untuk memakai potongan 10%, cukup tunjukkan sertifikat pelatihanmu saat mendaftar. Layanan di luar paket pelatihan punya syarat, seleksi, dan biaya masing-masing. Alumni yang didahulukan tetap mengikuti seleksi. Pekerjaan dan pendanaan tidak dijamin.";
