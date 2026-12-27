@@ -49,7 +49,12 @@ export default async function DetailProgram({ params }: PageProps<"/program/[slu
             </nav>
             <h1 className="mt-3">{p.nama}</h1>
             <p className="mt-5 text-lg text-krem/90">{p.ringkas}</p>
-            <TombolWhatsApp program={p.nama} className="mt-7 w-full sm:w-auto" />
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <TombolWhatsApp program={p.nama} />
+              <TombolWhatsApp program={p.nama} kelasGratis className="bg-krem text-espresso-tua hover:bg-susu">
+                Coba kelas gratis dulu
+              </TombolWhatsApp>
+            </div>
           </div>
           <Image
             src={p.foto.src}

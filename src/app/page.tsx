@@ -6,6 +6,7 @@ import { DindingLogo } from "@/components/dinding-logo";
 import { FotoBerlabel } from "@/components/foto-berlabel";
 import { KartuAlumni } from "@/components/kartu-alumni";
 import { Magang } from "@/components/magang";
+import { KelasGratis } from "@/components/kelas-gratis";
 import { KolaseHero } from "@/components/kolase-hero";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { AngkaPasar } from "@/components/angka-pasar";
@@ -53,6 +54,12 @@ export default function Beranda() {
                 </Button>
               ))}
             </div>
+            <p className="mt-4">
+              Belum yakin?{" "}
+              <a href="#kelas-gratis" className="inline-block py-1.5 font-bold text-kuning underline underline-offset-4">
+                Coba kelas gratis dulu
+              </a>
+            </p>
           </div>
           <KolaseHero className="order-1 aspect-[2/1] lg:order-2 lg:aspect-auto" />
         </div>
@@ -105,6 +112,8 @@ export default function Beranda() {
           </div>
         ))}
       </section>
+
+      <KelasGratis />
 
       <section className="seksi bg-espresso text-krem">
         <div className="wadah">

@@ -15,6 +15,11 @@ export const faqUmum: TanyaJawab[] = [
       "Pilih Program Barista Profesional kalau tujuanmu bekerja di kedai kopi. Pilih Program Barista & Bisnis Kopi kalau kamu ingin membuka atau mengembangkan usaha, karena ada materi konsep usaha, HPP, pemasaran, dan operasional. Masih ragu? Ceritakan rencanamu lewat WhatsApp.",
   },
   {
+    tanya: "Bisa coba kelasnya dulu sebelum mendaftar?",
+    jawab:
+      "Bisa. Ada kelas percobaan gratis supaya kamu bisa merasakan suasana belajarnya dulu. Daftar lewat WhatsApp, lalu kami kabari tanggal dan tempatnya.",
+  },
+  {
     tanya: "Apakah kelasnya langsung praktik?",
     jawab:
       "Ya, porsi praktiknya dominan. Peserta memegang alat, mencoba sendiri, lalu mendapat masukan untuk memperbaiki hasilnya.",
