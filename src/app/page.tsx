@@ -2,6 +2,7 @@ import { ArrowDownIcon, CheckIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { Ajakan } from "@/components/ajakan";
 import { DaftarFaq } from "@/components/daftar-faq";
+import { DindingLogo } from "@/components/dinding-logo";
 import { FotoBerlabel } from "@/components/foto-berlabel";
 import { KartuAlumni } from "@/components/kartu-alumni";
 import { Magang } from "@/components/magang";
@@ -12,6 +13,7 @@ import { UlasanGoogle } from "@/components/ulasan-google";
 import { Button } from "@/components/ui/button";
 import { induk, situs } from "@/config/situs";
 import { daftarAlumni } from "@/data/alumni";
+import { semuaUnit } from "@/data/ekosistem";
 import { faqUmum } from "@/data/faq";
 import { foto } from "@/data/galeri";
 import { programBarista, programBisnis, semuaProgram } from "@/data/program";
@@ -178,6 +180,20 @@ export default function Beranda() {
       </section>
 
       <UlasanGoogle judul="Kata peserta di Google" batas={6} />
+
+      <section className="seksi bg-white">
+        <div className="wadah">
+          <h2 className="max-w-[24ch]">Belajar di dalam jaringan usaha Link Productive</h2>
+          <p className="mt-4 max-w-[60ch] text-lg">
+            Link Productive membangun {semuaUnit.length} layanan dan usaha yang saling terhubung, dari akademi,
+            konsultasi, dan pendanaan sampai kedai kopi. {situs.nama} adalah salah satunya.
+          </p>
+          <DindingLogo daftar={semuaUnit} className="mt-10 grid-cols-3 md:mt-14 md:grid-cols-4 lg:grid-cols-6" />
+          <Button asChild size="xl" className="mt-12 w-full sm:w-auto">
+            <Link href="/tentang-kontak#ekosistem">Kenali ekosistem dan mitranya</Link>
+          </Button>
+        </div>
+      </section>
 
       <section className="seksi">
         <div className="wadah grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">

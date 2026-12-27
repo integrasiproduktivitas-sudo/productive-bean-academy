@@ -1,6 +1,8 @@
+import { DindingLogo } from "@/components/dinding-logo";
 import { KepalaHalaman } from "@/components/kepala-halaman";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { induk, kantor, kontak, situs, sosial, tempatPraktik } from "@/config/situs";
+import { kelompokEkosistem, mitra, semuaUnit } from "@/data/ekosistem";
 import { semuaProgram } from "@/data/program";
 import { metadataHalaman } from "@/lib/seo";
 
@@ -56,6 +58,33 @@ export default function HalamanTentangKontak() {
               ))}
             </dl>
           </div>
+        </div>
+      </section>
+
+      <section id="ekosistem" className="seksi scroll-mt-10 bg-white">
+        <div className="wadah">
+          <h2 className="max-w-[24ch]">Satu ekosistem, saling membuka jaringan</h2>
+          <p className="mt-4 max-w-[62ch] text-lg">
+            {induk.nama} bergerak di konsultasi, program, dan investasi. Dari situ tumbuh {semuaUnit.length} layanan
+            dan usaha yang saling terhubung. Contohnya, peserta {situs.nama} bisa magang di Rata Coffee, kedai kopi
+            di ekosistem yang sama.
+          </p>
+          {kelompokEkosistem.map((k) => (
+            <div key={k.judul} className="mt-12 border-t border-espresso/25 pt-6">
+              <h3 className="text-xl">{k.judul}</h3>
+              <DindingLogo daftar={k.isi} rinci className="mt-8 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" />
+            </div>
+          ))}
+          <h2 className="mt-20 max-w-[24ch] md:mt-28">Mitra yang bekerja bersama Link Productive</h2>
+          <p className="mt-4 max-w-[62ch] text-lg">
+            Jaringan {induk.nama} mencakup industri, pemerintah, dan lembaga keuangan. Ini sebagian mitranya.
+          </p>
+          <DindingLogo daftar={mitra} className="mt-10 grid-cols-3 md:grid-cols-5 lg:grid-cols-7" />
+          <p className="mt-12">
+            <a href={`${induk.url}/ekosistem`} target="_blank" rel="noopener noreferrer" className={`${tautan} inline-block py-1`}>
+              Lihat semua mitra di linkproductive.com<span className="sr-only"> (tab baru)</span>
+            </a>
+          </p>
         </div>
       </section>
 
