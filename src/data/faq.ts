@@ -36,7 +36,7 @@ export const faqUmum: TanyaJawab[] = [
   {
     tanya: "Apa manfaatnya setelah jadi alumni?",
     jawab:
-      "Kalau kamu mau bekerja, ada info lowongan di grup alumni, pendampingan sebelum wawancara, dan bantuan merapikan CV. Kalau kamu mau buka usaha, ada bimbingan usaha, bantuan foto menu dan merek, tempat jualan online, sampai pengajuan modal. Untuk merapikan CV, foto menu dan merek, serta kelas konten, alumni mendapat potongan 10% cukup dengan menunjukkan sertifikat. Bantuan di luar paket pelatihan punya syarat, seleksi, dan biayanya sendiri.",
+      "Kalau kamu mau bekerja, ada info lowongan di grup alumni, pendampingan sebelum wawancara, dan bantuan merapikan CV. Kalau kamu mau buka usaha, ada bimbingan usaha, bantuan foto menu dan merek, kasir digital, tempat jualan online, sampai pengajuan modal. Untuk merapikan CV, foto menu dan merek, serta kelas konten, alumni mendapat potongan 10% cukup dengan menunjukkan sertifikat. Bantuan di luar paket pelatihan punya syarat, seleksi, dan biayanya sendiri.",
   },
   {
     tanya: "Apakah dijamin dapat kerja setelah lulus?",

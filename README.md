@@ -21,7 +21,7 @@ Versi produksi: `npm run build` lalu `npm start`.
 | FAQ beranda | `src/data/faq.ts` |
 | Foto (versi kecilnya dibuat otomatis saat build) | `src/assets` |
 | Kelas gratis | `src/data/kelas-gratis.ts` |
-| Manfaat peserta dan alumni | `src/data/manfaat.ts` |
+| Manfaat peserta dan alumni | `src/data/manfaat.ts` (logo di `src/assets/logo`) |
 | Tempat magang (Rata Coffee) | `src/data/magang.ts` |
 | Angka peluang, gaji, modal, dan sumbernya | `src/data/peluang.ts` |
 | Alumni | `src/data/alumni.ts` (foto di `src/assets/alumni`) |
