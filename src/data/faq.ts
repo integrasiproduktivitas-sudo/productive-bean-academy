@@ -26,7 +26,7 @@ export const faqUmum: TanyaJawab[] = [
   {
     tanya: "Apakah ada program magang?",
     jawab:
-      "Ada, di Rata Coffee, coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Peserta Program Barista Profesional bisa lanjut magang setelah materi selesai. Di Program Barista & Bisnis Kopi, magang 5–14 hari termasuk di paket Business Launch. Magang ini untuk menambah pengalaman, bukan jaminan diterima kerja.",
+      "Ada, di Rata Coffee, coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Magang 7 hari termasuk di paket Intensive (Program Barista Profesional), dan 14 hari di paket Business Launch (Program Barista & Bisnis Kopi). Magang ini untuk menambah pengalaman, bukan jaminan diterima kerja.",
   },
   {
     tanya: "Apakah dijamin dapat kerja setelah lulus?",

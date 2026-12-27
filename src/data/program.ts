@@ -63,8 +63,8 @@ export const programBarista: Program = {
     "Belum pernah menyentuh mesin espresso tidak masalah. Yang dibutuhkan adalah niat belajar dan kesiapan untuk praktik.",
   tujuan: "Siap melamar kerja sebagai barista",
   magang: {
-    singkat: "Bisa lanjut magang di Rata Coffee",
-    rinci: "Setelah menyelesaikan materi, kamu bisa lanjut magang. Tanyakan ketentuan dan jadwal magangnya saat konsultasi.",
+    singkat: "7 hari di Rata Coffee, untuk paket Intensive",
+    rinci: "Termasuk di paket Intensive: 7 hari, setelah semua materi selesai.",
   },
   materi: [
     "Dasar kopi dan espresso",
@@ -173,6 +173,7 @@ export const programBarista: Program = {
       kuota: "Maksimal 8 peserta",
       isi: [
         "Latihan kalibrasi, konsistensi shot, dan simulasi antrean",
+        "Magang 7 hari di Rata Coffee setelah materi selesai",
         "Penilaian singkat dan masukan pribadi yang lebih rinci",
         "Sertifikat dan keterangan kompetensi praktik",
         "Konsultasi 30 hari setelah pelatihan",
@@ -182,7 +183,7 @@ export const programBarista: Program = {
   catatanPaket:
     "Semua paket memegang mesin espresso. Makin tinggi paketnya, makin banyak jam praktik dan makin kecil kelasnya.",
   info: {
-    durasi: "Mengikuti paket. Makin tinggi paketnya, makin banyak jam praktiknya",
+    durasi: "Mengikuti paket. Intensive ditambah magang 7 hari",
     jadwal: "Dibuka per angkatan. Tanyakan tanggal terdekat lewat WhatsApp",
     biaya: "Mengikuti paket. Bisa bayar DP dulu, lalu lunas sebelum pelatihan dimulai",
     lokasiPraktik,
@@ -193,7 +194,7 @@ export const programBarista: Program = {
     {
       tanya: "Apakah ada magangnya?",
       jawab:
-        "Ada. Setelah menyelesaikan materi, kamu bisa lanjut magang di Rata Coffee, coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Tanyakan ketentuan dan jadwalnya saat konsultasi.",
+        "Ada di paket Intensive: 7 hari di Rata Coffee setelah semua materi selesai. Rata Coffee adalah coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Paket Starter dan Basic tidak termasuk magang.",
     },
     {
       tanya: "Apakah saya benar-benar memegang mesin espresso?",
@@ -250,8 +251,8 @@ export const programBisnis: Program = {
     "Tidak perlu latar belakang bisnis. Kamu belajar sambil menyusun rencana usaha kopimu sendiri.",
   tujuan: "Siap merintis atau memajukan usaha kopi",
   magang: {
-    singkat: "Di Rata Coffee, untuk paket Business Launch",
-    rinci: "Termasuk di paket Business Launch: 5–14 hari, dengan surat rekomendasi magang.",
+    singkat: "14 hari di Rata Coffee, untuk paket Business Launch",
+    rinci: "Termasuk di paket Business Launch: 14 hari, dengan surat rekomendasi magang.",
   },
   materi: [
     "Konsep usaha",
@@ -343,7 +344,7 @@ export const programBisnis: Program = {
       kuota: "Maksimal 8–10 peserta",
       isi: [
         "Semua yang ada di paket Professional",
-        "Magang 5–14 hari di Rata Coffee, dengan surat rekomendasi magang",
+        "Magang 14 hari di Rata Coffee, dengan surat rekomendasi magang",
         "Rencana bisnis ditinjau mentor",
         "Pendampingan menyiapkan usaha dan mentoring lanjutan setelah kelas",
         "Cocok kalau kamu berencana buka usaha dalam 1–3 bulan",
@@ -353,7 +354,7 @@ export const programBisnis: Program = {
   catatanPaket:
     "Peserta Professional bisa naik ke Business Launch dengan membayar selisih biaya, selama kuotanya masih ada.",
   info: {
-    durasi: "Mengikuti paket. Business Launch ditambah magang 5–14 hari",
+    durasi: "Mengikuti paket. Business Launch ditambah magang 14 hari",
     jadwal: "Tanyakan tanggal kelas terdekat lewat WhatsApp",
     biaya: "Mengikuti paket. Alat dan bahan praktik sudah termasuk",
     lokasiPraktik,
@@ -364,7 +365,7 @@ export const programBisnis: Program = {
     {
       tanya: "Apakah ada magangnya?",
       jawab:
-        "Ada di paket Business Launch: 5–14 hari di Rata Coffee, coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Kamu juga mendapat surat rekomendasi magang.",
+        "Ada di paket Business Launch: 14 hari di Rata Coffee, coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Kamu juga mendapat surat rekomendasi magang.",
     },
     {
       tanya: "Saya belum pernah membuat kopi. Bisa ikut?",
