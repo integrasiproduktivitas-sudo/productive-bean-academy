@@ -20,7 +20,6 @@ Versi produksi: `npm run build` lalu `npm start`.
 | Program: materi, alat, paket, biaya, jadwal, mentor, sertifikat, FAQ program | `src/data/program.ts` |
 | FAQ beranda | `src/data/faq.ts` |
 | Foto (versi kecilnya dibuat otomatis saat build) | `src/assets` |
-| Ekosistem, mitra, dan logonya | `src/data/ekosistem.ts` |
 | Kelas gratis | `src/data/kelas-gratis.ts` |
 | Manfaat peserta dan alumni | `src/data/manfaat.ts` |
 | Tempat magang (Rata Coffee) | `src/data/magang.ts` |

@@ -17,7 +17,6 @@ export const situs = {
 export const induk = {
   nama: "Link Productive",
   perusahaan: "PT Integrasi Produktivitas Indonesia",
-  url: "https://www.linkproductive.com",
 };
 
 export const kontak = {

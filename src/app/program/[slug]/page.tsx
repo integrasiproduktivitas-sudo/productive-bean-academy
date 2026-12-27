@@ -155,7 +155,7 @@ export default async function DetailProgram({ params }: PageProps<"/program/[slu
         <div className="wadah">
           <h2 className="max-w-[24ch]">{bisnis ? "Setelah lulus, usahamu tidak jalan sendirian" : "Setelah lulus, kamu tetap punya tempat bertanya"}</h2>
           <p className="mt-4 mb-8 max-w-[60ch] text-lg">
-            Sebagai alumni, kamu terhubung dengan layanan lain di ekosistem Link Productive.
+            {bisnis ? "Ini bantuan yang bisa kamu pakai saat mulai merintis kedai." : "Ini bantuan yang bisa kamu pakai saat mulai mencari kerja."}
           </p>
           <ManfaatAlumni program={p.slug} />
         </div>

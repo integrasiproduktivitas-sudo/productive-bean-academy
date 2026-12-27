@@ -14,7 +14,6 @@ import { UlasanGoogle } from "@/components/ulasan-google";
 import { Button } from "@/components/ui/button";
 import { induk, situs } from "@/config/situs";
 import { daftarAlumni } from "@/data/alumni";
-import { semuaUnit } from "@/data/ekosistem";
 import { faqUmum } from "@/data/faq";
 import { foto } from "@/data/galeri";
 import { programBarista, programBisnis, semuaProgram } from "@/data/program";
@@ -113,6 +112,19 @@ export default function Beranda() {
         ))}
       </section>
 
+      <section id="manfaat" className="seksi scroll-mt-10 bg-white">
+        <div className="wadah">
+          <h2 className="max-w-[26ch]">Yang kamu dapat, dari kelas pertama sampai jadi alumni</h2>
+          <p className="mt-4 max-w-[60ch] text-lg">
+            Pelatihannya selesai, dukungannya berlanjut. Ini yang bisa kamu pakai di tiap tahap.
+          </p>
+          <h3 className="mt-12 mb-6 text-2xl">Selama jadi peserta</h3>
+          <ManfaatPeserta />
+          <h3 className="mt-16 mb-6 text-2xl">Setelah jadi alumni</h3>
+          <ManfaatAlumni />
+        </div>
+      </section>
+
       <KelasGratis />
 
       <section className="seksi bg-espresso text-krem">
@@ -189,23 +201,6 @@ export default function Beranda() {
       </section>
 
       <UlasanGoogle judul="Kata peserta di Google" batas={6} />
-
-      <section id="manfaat" className="seksi scroll-mt-10 bg-white">
-        <div className="wadah">
-          <h2 className="max-w-[26ch]">Yang kamu dapat, dari hari pertama sampai jadi alumni</h2>
-          <p className="mt-4 max-w-[62ch] text-lg">
-            {situs.nama} terhubung dengan {semuaUnit.length - 1} layanan dan usaha lain di jaringan {induk.nama}.
-            Jadi setelah kelas selesai, kamu tahu harus melangkah ke mana.
-          </p>
-          <h3 className="mt-12 mb-6 text-2xl">Selama jadi peserta</h3>
-          <ManfaatPeserta />
-          <h3 className="mt-16 mb-6 text-2xl">Setelah jadi alumni</h3>
-          <ManfaatAlumni />
-          <Button asChild size="xl" className="mt-10 w-full sm:w-auto">
-            <Link href="/tentang-kontak#ekosistem">Lihat semua ekosistem dan mitra</Link>
-          </Button>
-        </div>
-      </section>
 
       <section className="seksi">
         <div className="wadah grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">

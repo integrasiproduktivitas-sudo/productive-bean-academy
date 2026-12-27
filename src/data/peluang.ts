@@ -2,7 +2,9 @@
  * Data peluang kerja dan usaha kopi. Semua angka diambil dari halaman sumbernya
  * pada 25 Desember 2026. Kalau memperbarui angka, perbarui juga `sumber`.
  */
-export const sumber = {
+export type Sumber = { nama: string; isi: string; url?: string };
+
+const luar = {
   kedai: {
     nama: "Indonesiabaik.id",
     isi: "Indonesia Juara Tempat Ngopi Dunia, data Point of Interest November 2025",
@@ -28,11 +30,12 @@ export const sumber = {
     isi: "Gaji barista di Cilegon, diperbarui 1 Desember 2026",
     url: "https://id.jobstreet.com/id/career-advice/role/barista/salary/in-cilegon",
   },
-  modal: {
-    nama: "Link Productive",
-    isi: "Perkiraan modal usaha kopi, FAQ Program Barista & Bisnis Kopi",
-    url: "https://www.linkproductive.com/services/sekolah-barista-bisnis-kopi/program-barista-bisnis-kopi",
-  },
+};
+
+export const sumber = {
+  ...luar,
+  /** Perkiraan sendiri, jadi tidak ada tautannya. */
+  modal: { nama: "Perkiraan akademi", isi: "Perkiraan modal usaha kopi, dari FAQ Program Barista & Bisnis Kopi" } as Sumber,
 };
 
 export const angkaPasar = [

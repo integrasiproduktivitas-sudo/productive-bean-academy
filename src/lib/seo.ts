@@ -45,7 +45,6 @@ export const ldOrganisasi = {
     "@type": "Organization",
     name: induk.nama,
     legalName: induk.perusahaan,
-    url: induk.url,
     address: kantor.map(alamatLd),
   },
 };

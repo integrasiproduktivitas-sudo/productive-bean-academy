@@ -5,7 +5,7 @@ import { FotoBerlabel } from "@/components/foto-berlabel";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { daftarAlumni } from "@/data/alumni";
 import { foto } from "@/data/galeri";
-import { gajiBarista, modalUsaha, sumber } from "@/data/peluang";
+import { gajiBarista, modalUsaha, sumber, type Sumber } from "@/data/peluang";
 import { programBarista, programBisnis } from "@/data/program";
 import { metadataHalaman } from "@/lib/seo";
 
@@ -113,13 +113,20 @@ export default function HalamanPeluang() {
           <div>
             <h2 className="text-2xl">Sumber data</h2>
             <ul className="mt-4">
-              {Object.values(sumber).map((s) => (
-                <li key={s.url} className="border-b border-espresso/20">
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="block py-3 text-[0.9375rem] underline-offset-4 hover:underline">
-                    <span className="font-bold underline underline-offset-4">{s.nama}</span>
-                    <span className="block text-muted-foreground">{s.isi}</span>
-                    <span className="sr-only"> (tab baru)</span>
-                  </a>
+              {Object.values(sumber).map((s: Sumber) => (
+                <li key={s.isi} className="border-b border-espresso/20 text-[0.9375rem]">
+                  {s.url ? (
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="block py-3 underline-offset-4 hover:underline">
+                      <span className="font-bold underline underline-offset-4">{s.nama}</span>
+                      <span className="block text-muted-foreground">{s.isi}</span>
+                      <span className="sr-only"> (tab baru)</span>
+                    </a>
+                  ) : (
+                    <p className="py-3">
+                      <span className="font-bold">{s.nama}</span>
+                      <span className="block text-muted-foreground">{s.isi}</span>
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -134,7 +141,7 @@ export default function HalamanPeluang() {
 
 type Nilai = { tempat: string; nilai: string };
 
-function DaftarNilai({ judul, isi, catatan, asal }: { judul: string; isi: Nilai[]; catatan: string; asal: { nama: string; url: string } }) {
+function DaftarNilai({ judul, isi, catatan, asal }: { judul: string; isi: Nilai[]; catatan: string; asal: Sumber }) {
   return (
     <div>
       <h3 className="text-2xl">{judul}</h3>
@@ -147,10 +154,14 @@ function DaftarNilai({ judul, isi, catatan, asal }: { judul: string; isi: Nilai[
         ))}
       </dl>
       <p className="mt-4">{catatan}</p>
-      <a href={asal.url} target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-[0.9375rem] underline underline-offset-4">
-        Sumber: {asal.nama}
-        <span className="sr-only"> (tab baru)</span>
-      </a>
+      {asal.url ? (
+        <a href={asal.url} target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-[0.9375rem] underline underline-offset-4">
+          Sumber: {asal.nama}
+          <span className="sr-only"> (tab baru)</span>
+        </a>
+      ) : (
+        <p className="py-2 text-[0.9375rem]">Sumber: {asal.nama}</p>
+      )}
     </div>
   );
 }

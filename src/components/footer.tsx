@@ -11,11 +11,7 @@ export function Footer() {
       <div className="wadah grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.4fr_1fr]">
         <div>
           <Logo className="w-52" />
-          <p className="mt-5">
-            <a href={induk.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
-              Bagian dari ekosistem {induk.nama}
-            </a>
-          </p>
+          <p className="mt-5 font-semibold">Bagian dari ekosistem {induk.nama}</p>
         </div>
         <nav aria-label="Footer">
           <h2 className="text-base font-bold tracking-normal">Halaman</h2>

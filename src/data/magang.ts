@@ -3,7 +3,6 @@ import fotoKedai from "@/assets/galeri/rata-coffee-kedai.webp";
 /** Tempat magang. Sumber: ratacoffee.linkproductive.com (dibaca 27 Desember 2026). */
 export const tempatMagang = {
   nama: "Rata Coffee",
-  url: "https://ratacoffee.linkproductive.com",
   outlet: [
     { nama: "Ruko BBS, Ciwaduk", catatan: "Satu alamat dengan tempat praktik akademi" },
     { nama: "RS Krakatau Medika (RSKM)", catatan: "Outlet kedua, di area rumah sakit" },

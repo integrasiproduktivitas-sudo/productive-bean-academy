@@ -194,7 +194,7 @@ export const programBarista: Program = {
     {
       tanya: "Apakah ada magangnya?",
       jawab:
-        "Ada di paket Intensive: 7 hari di Rata Coffee setelah semua materi selesai. Rata Coffee adalah coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Paket Starter dan Basic tidak termasuk magang.",
+        "Ada di paket Intensive: 7 hari di Rata Coffee setelah semua materi selesai. Rata Coffee adalah coffee shop di Cilegon yang satu jaringan dengan akademi. Paket Starter dan Basic tidak termasuk magang.",
     },
     {
       tanya: "Apakah saya benar-benar memegang mesin espresso?",
@@ -365,7 +365,7 @@ export const programBisnis: Program = {
     {
       tanya: "Apakah ada magangnya?",
       jawab:
-        "Ada di paket Business Launch: 14 hari di Rata Coffee, coffee shop di Cilegon yang masih satu ekosistem dengan Link Productive. Kamu juga mendapat surat rekomendasi magang.",
+        "Ada di paket Business Launch: 14 hari di Rata Coffee, coffee shop di Cilegon yang satu jaringan dengan akademi. Kamu juga mendapat surat rekomendasi magang.",
     },
     {
       tanya: "Saya belum pernah membuat kopi. Bisa ikut?",
