@@ -35,4 +35,4 @@ grep -rn "PERLU_DIISI" src/config src/data src/app
 ## Sebelum tayang
 
 1. Alamat situs ada di `url` pada `src/config/situs.ts` (sekarang `https://productivebean.linkproductive.com`). Dipakai untuk canonical, sitemap, dan structured data.
-2. Isi foto latte art di `src/data/galeri.ts`. Setelah angka biaya dan tanggal kelas pasti, isi di `src/data/program.ts`, lalu tambahkan `offers` dan `hasCourseInstance` di `src/lib/seo.ts`.
+2. Foto latte art di `src/data/galeri.ts` masih ilustrasi dari Unsplash. Ganti dengan karya peserta kalau sudah ada. Setelah angka biaya dan tanggal kelas pasti, isi di `src/data/program.ts`, lalu tambahkan `offers` dan `hasCourseInstance` di `src/lib/seo.ts`.

@@ -21,6 +21,12 @@ import materi from "@/assets/galeri/kelas-materi.jpg";
 import kenalAlat from "@/assets/galeri/kelas-kenal-alat.jpg";
 import contohRacikan from "@/assets/galeri/kelas-contoh-racikan.jpg";
 import mejaPanjang from "@/assets/galeri/kelas-meja-panjang.jpg";
+import latteMenuang from "@/assets/galeri/latte-art-menuang.jpg";
+import latteHati from "@/assets/galeri/latte-art-hati.jpg";
+import latteTulip from "@/assets/galeri/latte-art-tulip.jpg";
+import latteRosetta from "@/assets/galeri/latte-art-rosetta.jpg";
+import latteAngsa from "@/assets/galeri/latte-art-angsa.jpg";
+import latteRagam from "@/assets/galeri/latte-art-ragam.jpg";
 
 export type Foto = { src: StaticImageData; alt: string; label: string };
 export type KelompokGaleri = {
@@ -28,6 +34,8 @@ export type KelompokGaleri = {
   judul: string;
   keterangan: string;
   foto: Foto[];
+  /** Untuk foto ilustrasi dari luar: siapa fotografernya dan tautan sumbernya. */
+  kredit?: { nama: string; url: string }[];
 };
 
 /**
@@ -36,6 +44,8 @@ export type KelompokGaleri = {
  * Kelompok kosong menampilkan "[PERLU DIISI]".
  *
  * Sumber: situs Link Productive dan foto pengulas di halaman Google Maps akademi.
+ * Foto latte art adalah ilustrasi dari Unsplash (https://unsplash.com/license), bukan karya peserta.
+ * Kalau sudah ada foto asli, ganti isinya, ubah keterangannya, lalu hapus `kredit`.
  */
 export const foto = {
   manualBrew: {
@@ -148,6 +158,36 @@ export const foto = {
     alt: "Peserta berkumpul di sekitar meja panjang berisi gelas dan peralatan kopi",
     label: "Praktik bersama",
   },
+  latteMenuang: {
+    src: latteMenuang,
+    alt: "Susu dituang dari pitcher ke cangkir kopi, membentuk lapisan pola putih",
+    label: "Menuang susu",
+  },
+  latteHati: {
+    src: latteHati,
+    alt: "Pola hati putih di atas kopi dalam cangkir hitam",
+    label: "Pola hati",
+  },
+  latteTulip: {
+    src: latteTulip,
+    alt: "Pola tulip di cangkir kopi dengan tatakan hitam, dilihat dari atas",
+    label: "Pola tulip",
+  },
+  latteRosetta: {
+    src: latteRosetta,
+    alt: "Pola rosetta menyerupai daun di cangkir biru di atas meja kayu",
+    label: "Pola rosetta",
+  },
+  latteAngsa: {
+    src: latteAngsa,
+    alt: "Tangan memegang cangkir kopi dengan pola angsa",
+    label: "Pola angsa",
+  },
+  latteRagam: {
+    src: latteRagam,
+    alt: "Empat cangkir kopi dengan pola berbeda di atas meja kayu bundar",
+    label: "Ragam pola",
+  },
 } satisfies Record<string, Foto>;
 
 export const galeri: KelompokGaleri[] = [
@@ -180,8 +220,24 @@ export const galeri: KelompokGaleri[] = [
   {
     id: "latte-art",
     judul: "Latte art",
-    keterangan: "Hasil latihan steaming dan menuang susu.",
-    foto: [],
+    keterangan:
+      "Seni menggambar dengan susu. Dasarnya kamu pelajari di kelas, lalu polanya makin rapi seiring latihan. Foto di bagian ini adalah ilustrasi, bukan karya peserta.",
+    foto: [
+      foto.latteMenuang,
+      foto.latteHati,
+      foto.latteTulip,
+      foto.latteRosetta,
+      foto.latteAngsa,
+      foto.latteRagam,
+    ],
+    kredit: [
+      { nama: "Tim Umphreys", url: "https://unsplash.com/photos/milk-being-poured-on-cappuccino-Lmz2D7ZLhJM" },
+      { nama: "Zhang Ziyu", url: "https://unsplash.com/photos/a-close-up-of-latte-art-in-a-black-mug-2A57PuLmCw0" },
+      { nama: "Fallon Michael", url: "https://unsplash.com/photos/cup-of-coffee-on-gray-surface-b14IWOcm_lA" },
+      { nama: "Sarah Swainson", url: "https://unsplash.com/photos/a-cup-of-coffee-with-a-leaf-drawn-on-it-fknnQ18xrds" },
+      { nama: "pourya z", url: "https://unsplash.com/photos/a-person-holding-a-cup-of-coffee-in-their-hand-sAo6_Z9asWk" },
+      { nama: "Nathan Dumlao", url: "https://unsplash.com/photos/aerial-photography-of-cafe-latte-on-table-ikU3J1nr52w" },
+    ],
   },
   {
     id: "kelas",
