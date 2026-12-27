@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
 import { lokasiPraktik } from "@/config/situs";
 import type { TanyaJawab } from "@/data/faq";
-import fotoEspresso from "@/assets/galeri/latihan-espresso.jpg";
+import fotoEspresso from "@/assets/galeri/kelas-mesin-espresso.jpg";
 import fotoMesin from "@/assets/galeri/latihan-grinder-mesin.jpg";
 
 export type Modul = { judul: string; isi: string[] };
@@ -144,9 +144,9 @@ export const programBarista: Program = {
   catatanAlat: "Kamu tidak wajib punya mesin sendiri untuk ikut pelatihan.",
   foto: {
     src: fotoEspresso,
-    alt: "Peserta bercelemek memegang portafilter berisi bubuk kopi di samping grinder dan tamper",
-    label: "Latihan espresso",
-    posisi: "30% 60%",
+    alt: "Mentor menunjukkan cara memakai mesin espresso kepada seorang peserta bercelemek",
+    label: "Belajar mesin espresso",
+    posisi: "50% 45%",
   },
   paket: [
     {

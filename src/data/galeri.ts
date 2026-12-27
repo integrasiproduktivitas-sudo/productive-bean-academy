@@ -1,5 +1,12 @@
 import type { StaticImageData } from "next/image";
 import manualBrew from "@/assets/galeri/latihan-manual-brew.jpg";
+import kelasMesin from "@/assets/galeri/kelas-mesin-espresso.jpg";
+import kelasGrinder from "@/assets/galeri/kelas-perhatikan-grinder.jpg";
+import kelasDemo from "@/assets/galeri/kelas-demo-manual-brew.jpg";
+import kelasAmati from "@/assets/galeri/kelas-amati-seduhan.jpg";
+import kelasMentor from "@/assets/galeri/kelas-mentor-menyeduh.jpg";
+import kelasPenjelasan from "@/assets/galeri/kelas-penjelasan-mentor.jpg";
+import kelasBersama from "@/assets/galeri/kelas-bersama-mentor.jpg";
 import espresso from "@/assets/galeri/latihan-espresso.jpg";
 import mesin from "@/assets/galeri/latihan-grinder-mesin.jpg";
 import portafilter from "@/assets/galeri/latihan-portafilter.jpg";
@@ -158,6 +165,41 @@ export const foto = {
     alt: "Peserta berkumpul di sekitar meja panjang berisi gelas dan peralatan kopi",
     label: "Praktik bersama",
   },
+  kelasMesin: {
+    src: kelasMesin,
+    alt: "Mentor menunjukkan cara memakai mesin espresso kepada seorang peserta bercelemek",
+    label: "Belajar mesin espresso",
+  },
+  kelasGrinder: {
+    src: kelasGrinder,
+    alt: "Empat peserta bercelemek memperhatikan mentor menyiapkan grinder di meja panjang",
+    label: "Menyiapkan grinder",
+  },
+  kelasDemo: {
+    src: kelasDemo,
+    alt: "Mentor menuang air ke dripper di depan peserta, dengan moka pot dan French press di meja",
+    label: "Contoh manual brew",
+  },
+  kelasAmati: {
+    src: kelasAmati,
+    alt: "Peserta mencondongkan badan untuk mengamati seduhan yang dibuat mentor",
+    label: "Mengamati seduhan",
+  },
+  kelasMentor: {
+    src: kelasMentor,
+    alt: "Mentor memegang ketel di atas timbangan sambil menjelaskan kepada empat peserta",
+    label: "Dijelaskan mentor",
+  },
+  kelasPenjelasan: {
+    src: kelasPenjelasan,
+    alt: "Mentor menjelaskan sambil menunjuk alat seduh, peserta menyimak dari seberang meja",
+    label: "Mengenal alat seduh",
+  },
+  kelasBersama: {
+    src: kelasBersama,
+    alt: "Enam peserta bercelemek berdiri di seberang mentor di meja praktik berisi alat seduh",
+    label: "Satu meja praktik",
+  },
   latteMenuang: {
     src: latteMenuang,
     alt: "Susu dituang dari pitcher ke cangkir kopi, membentuk lapisan pola putih",
@@ -243,6 +285,18 @@ export const galeri: KelompokGaleri[] = [
     id: "kelas",
     judul: "Kegiatan kelas",
     keterangan: "Membahas materi, melihat contoh, lalu kembali ke meja praktik.",
-    foto: [foto.mejaPanjang, foto.materi, foto.contohRacikan, foto.kenalAlat],
+    foto: [
+      foto.kelasMentor,
+      foto.kelasDemo,
+      foto.mejaPanjang,
+      foto.kelasMesin,
+      foto.materi,
+      foto.kelasBersama,
+      foto.contohRacikan,
+      foto.kelasGrinder,
+      foto.kenalAlat,
+      foto.kelasAmati,
+      foto.kelasPenjelasan,
+    ],
   },
 ];
