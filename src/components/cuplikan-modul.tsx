@@ -27,6 +27,10 @@ export function CuplikanModul() {
             </li>
           ))}
         </ul>
+        <p className="mt-10 max-w-[70ch] border-t border-border pt-5">
+          Modul Barista untuk semua paket. Modul Bisnis untuk Professional dan Business Launch. Buku Magang
+          untuk Intensive dan Business Launch.
+        </p>
       </div>
     </section>
   );

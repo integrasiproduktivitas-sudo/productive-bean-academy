@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import { lokasiPraktik } from "@/config/situs";
+import { angkatanTerdekat } from "@/data/jadwal";
 import type { TanyaJawab } from "@/data/faq";
 import fotoEspresso from "@/assets/galeri/kelas-mesin-espresso.jpg";
 import fotoMesin from "@/assets/galeri/latihan-grinder-mesin.jpg";
@@ -183,8 +184,8 @@ export const programBarista: Program = {
   catatanPaket:
     "Semua paket memegang mesin espresso. Makin tinggi paketnya, makin banyak jam praktik dan makin kecil kelasnya.",
   info: {
-    durasi: "Mengikuti paket. Intensive ditambah magang 7 hari",
-    jadwal: "Dibuka per angkatan. Tanyakan tanggal terdekat lewat WhatsApp",
+    durasi: "Starter 1 hari, Basic 3 hari, Intensive 7 hari ditambah magang 7 hari",
+    jadwal: `Mulai ${angkatanTerdekat.mulai}, pukul ${angkatanTerdekat.jam}`,
     biaya: "Mengikuti paket. Bisa bayar DP dulu, lalu lunas sebelum pelatihan dimulai",
     lokasiPraktik,
     mentor: "Praktisi industri kopi",
@@ -224,7 +225,7 @@ export const programBarista: Program = {
     {
       tanya: "Berapa biayanya dan kapan jadwalnya?",
       jawab:
-        "Biayanya mengikuti paket yang kamu pilih: Starter, Basic, atau Intensive. Pembayaran bisa dicicil dengan DP, lalu dilunasi sebelum pelatihan dimulai. Kelas dibuka per angkatan, jadi kirim pesan WhatsApp untuk rincian biaya dan tanggal terdekat.",
+        `Angkatan terdekat mulai ${angkatanTerdekat.mulai}, dengan batas daftar ${angkatanTerdekat.batasDaftar}. Biayanya mengikuti paket yang kamu pilih: Starter, Basic, atau Intensive. Bisa bayar DP dulu, lalu lunas sebelum pelatihan dimulai. Kirim pesan WhatsApp untuk rincian biaya.`,
     },
     {
       tanya: "Bagaimana kalau saya batal ikut?",
@@ -354,8 +355,8 @@ export const programBisnis: Program = {
   catatanPaket:
     "Peserta Professional bisa naik ke Business Launch dengan membayar selisih biaya, selama kuotanya masih ada.",
   info: {
-    durasi: "Mengikuti paket. Business Launch ditambah magang 14 hari",
-    jadwal: "Tanyakan tanggal kelas terdekat lewat WhatsApp",
+    durasi: "10 hari kelas. Business Launch ditambah magang 14 hari",
+    jadwal: `Mulai ${angkatanTerdekat.mulai}, pukul ${angkatanTerdekat.jam}`,
     biaya: "Mengikuti paket. Alat dan bahan praktik sudah termasuk",
     lokasiPraktik,
     mentor: "Praktisi industri kopi",
@@ -390,7 +391,7 @@ export const programBisnis: Program = {
     {
       tanya: "Berapa biayanya dan kapan jadwalnya?",
       jawab:
-        "Biayanya mengikuti paket yang kamu pilih: Professional atau Business Launch. Alat dan bahan praktik sudah termasuk. Kirim pesan WhatsApp untuk rincian biaya dan tanggal kelas terdekat.",
+        `Angkatan terdekat mulai ${angkatanTerdekat.mulai}, dengan batas daftar ${angkatanTerdekat.batasDaftar}. Biayanya mengikuti paket yang kamu pilih: Professional atau Business Launch. Alat dan bahan praktik sudah termasuk. Kirim pesan WhatsApp untuk rincian biaya.`,
     },
   ],
 };

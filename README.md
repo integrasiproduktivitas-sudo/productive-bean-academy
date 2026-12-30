@@ -22,6 +22,9 @@ Versi produksi: `npm run build` lalu `npm start`.
 | Foto (versi kecilnya dibuat otomatis saat build) | `src/assets` |
 | Kuis paket di Beranda | `src/data/kuis.ts` |
 | Cuplikan modul di Beranda | `src/data/modul.ts` (gambar di `src/assets/modul`) |
+| Jadwal angkatan dan tanggal kelas gratis | `src/data/jadwal.ts` |
+| Porsi praktik tiap paket | `src/data/praktik.ts` |
+| Bahan dan persiapan kelas | `src/data/persiapan.ts` |
 | Kelas gratis | `src/data/kelas-gratis.ts` |
 | Manfaat peserta dan alumni | `src/data/manfaat.ts` (logo di `src/assets/logo`) |
 | Logo mitra | `src/data/mitra.ts` |

@@ -7,6 +7,8 @@ import { DaftarFaq } from "@/components/daftar-faq";
 import { JsonLd } from "@/components/json-ld";
 import { ManfaatAlumni } from "@/components/manfaat";
 import { Magang } from "@/components/magang";
+import { PersiapanKelas } from "@/components/persiapan-kelas";
+import { PraktikTiapPaket } from "@/components/praktik-tiap-paket";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import {
   cariProgram,
@@ -71,7 +73,7 @@ export default async function DetailProgram({ params }: PageProps<"/program/[slu
       </section>
 
       <div className="wadah grid gap-14 py-14 md:py-20 lg:grid-cols-[1fr_22rem] lg:gap-16">
-        <div className="space-y-16 md:space-y-20">
+        <div className="min-w-0 space-y-16 md:space-y-20">
           <section>
             <h2>Untuk siapa</h2>
             <ul className="mt-6 flex flex-wrap gap-2.5">
@@ -119,6 +121,8 @@ export default async function DetailProgram({ params }: PageProps<"/program/[slu
             </ul>
           </section>
 
+          {!bisnis && <PraktikTiapPaket />}
+
           <section>
             <h2>Setelah program</h2>
             <ul className="mt-6 space-y-3">
@@ -130,6 +134,8 @@ export default async function DetailProgram({ params }: PageProps<"/program/[slu
               ))}
             </ul>
           </section>
+
+          <PersiapanKelas program={p.slug} />
 
           <section>
             <h2>{bisnis ? "Alat dan bahan yang dipakai" : "Alat yang dipakai"}</h2>
@@ -217,7 +223,8 @@ function InfoProgram({ p }: { p: Program }) {
           </div>
         ))}
       </dl>
-      <TombolWhatsApp program={p.nama} className="mt-6 w-full">Tanyakan sekarang</TombolWhatsApp>
+      <Link href="/program#jadwal" className="mt-4 inline-block py-2 font-bold underline underline-offset-4">Lihat jadwal lengkap</Link>
+      <TombolWhatsApp program={p.nama} className="mt-4 w-full">Tanyakan sekarang</TombolWhatsApp>
     </aside>
   );
 }
