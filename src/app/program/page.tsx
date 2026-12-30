@@ -18,6 +18,9 @@ import { labelInfo, programBarista, programBisnis, semuaProgram, type Program } 
 import { gabung, rupiah } from "@/lib/utils";
 import { metadataHalaman } from "@/lib/seo";
 
+/** Diperbarui tiap jam supaya angkatan yang lewat turun sendiri. */
+export const revalidate = 3600;
+
 export const metadata = metadataHalaman(
   "Perbandingan program barista dan bisnis kopi",
   "Bandingkan Program Barista Profesional dan Program Barista & Bisnis Kopi: peserta, tujuan, dan materi yang dipelajari.",

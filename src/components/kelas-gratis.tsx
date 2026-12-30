@@ -2,10 +2,12 @@ import { FotoBerlabel } from "@/components/foto-berlabel";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { tempatPraktik } from "@/config/situs";
 import { foto } from "@/data/galeri";
-import { acaraKelasGratis, kelasGratisTerdekat } from "@/data/kelas-gratis";
+import { kelasGratisTerdekat, tanggalLengkap } from "@/data/jadwal";
+import { acaraKelasGratis } from "@/data/kelas-gratis";
 import { cn } from "@/lib/utils";
 
 export function KelasGratis() {
+  const terdekat = kelasGratisTerdekat();
   return (
     <section id="kelas-gratis" className="seksi scroll-mt-10">
       <div className="wadah grid items-center gap-10 md:grid-cols-2 md:gap-14">
@@ -14,9 +16,11 @@ export function KelasGratis() {
           <p className="mt-4 max-w-[52ch] text-lg">
             Tidak perlu pengalaman, dan tidak wajib mendaftar setelahnya.
           </p>
-          <p className="mt-3 text-lg font-bold">
-            Terdekat: {kelasGratisTerdekat.tanggal} di {tempatPraktik.kota}
-          </p>
+          {terdekat && (
+            <p className="mt-3 text-lg font-bold">
+              Terdekat: {tanggalLengkap(terdekat)} di {tempatPraktik.kota}
+            </p>
+          )}
           <ol className="mt-7">
             {acaraKelasGratis.map((a) => (
               <li

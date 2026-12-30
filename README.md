@@ -24,7 +24,7 @@ Versi produksi: `npm run build` lalu `npm start`.
 | Cuplikan modul di Beranda | `src/data/modul.ts` (gambar di `src/assets/modul`) |
 | Lowongan barista (hanya lewat tautan khusus) | `src/data/lowongan.ts` |
 | Rincian, biaya, DP, dan promo tiap paket | `src/data/program.ts` |
-| Jadwal angkatan | `src/data/jadwal.ts` |
+| Jadwal angkatan setahun dan tanggal kelas gratis | `src/data/jadwal.ts` |
 | Porsi praktik tiap paket | `src/data/praktik.ts` |
 | Bahan dan persiapan kelas | `src/data/persiapan.ts` |
 | Kelas gratis | `src/data/kelas-gratis.ts` |

@@ -23,6 +23,9 @@ import {
 import { gabung } from "@/lib/utils";
 import { ldKursus, metadataHalaman } from "@/lib/seo";
 
+/** Diperbarui tiap jam supaya angkatan yang lewat turun sendiri. */
+export const revalidate = 3600;
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {

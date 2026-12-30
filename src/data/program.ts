@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
 import { rupiah } from "@/lib/utils";
 import { lokasiPraktik } from "@/config/situs";
-import { angkatanTerdekat } from "@/data/jadwal";
+import { JAM_KELAS } from "@/data/jadwal";
 import type { TanyaJawab } from "@/data/faq";
 import fotoEspresso from "@/assets/galeri/kelas-mesin-espresso.jpg";
 import fotoMesin from "@/assets/galeri/latihan-grinder-mesin.jpg";
@@ -243,7 +243,7 @@ export const programBarista: Program = {
     "Semua paket memegang mesin espresso. Makin tinggi paketnya, makin banyak jam praktik dan makin kecil kelasnya.",
   info: {
     durasi: "Starter 1 hari, Basic 3 hari, Intensive 7 hari ditambah magang 7 hari",
-    jadwal: `Mulai ${angkatanTerdekat.mulai}, pukul ${angkatanTerdekat.jam}`,
+    jadwal: `Sebulan sekali sepanjang 2027, kecuali saat puasa dan Lebaran. Senin–Jumat, pukul ${JAM_KELAS}`,
     biaya: "Rp750.000 sampai Rp3.250.000, mengikuti paket. DP 50%, kecuali Starter yang langsung lunas",
     lokasiPraktik,
     mentor: "Praktisi industri kopi",
@@ -283,7 +283,7 @@ export const programBarista: Program = {
     {
       tanya: "Berapa biayanya dan kapan jadwalnya?",
       jawab:
-        `Angkatan terdekat mulai ${angkatanTerdekat.mulai}, dengan batas daftar ${angkatanTerdekat.batasDaftar}. Biayanya Rp750.000 untuk Starter, Rp1.750.000 untuk Basic, dan Rp3.250.000 untuk Intensive. ${aturanDp} ${promo}`,
+        `Kelas dibuka sebulan sekali sepanjang 2027, kecuali saat puasa dan Lebaran. Semua tanggalnya ada di halaman Program. Biayanya Rp750.000 untuk Starter, Rp1.750.000 untuk Basic, dan Rp3.250.000 untuk Intensive. ${aturanDp} ${promo}`,
     },
     {
       tanya: "Bagaimana kalau saya batal ikut?",
@@ -442,7 +442,7 @@ export const programBisnis: Program = {
     `Mau naik paket? ${naikPaket}`,
   info: {
     durasi: "10 hari kelas. Business Launch ditambah magang 14 hari",
-    jadwal: `Mulai ${angkatanTerdekat.mulai}, pukul ${angkatanTerdekat.jam}`,
+    jadwal: `Sebulan sekali sepanjang 2027, kecuali saat puasa dan Lebaran. Senin–Jumat, pukul ${JAM_KELAS}`,
     biaya: "Rp3.950.000 atau Rp5.950.000, mengikuti paket. DP 50%. Alat dan bahan praktik sudah termasuk",
     lokasiPraktik,
     mentor: "Praktisi industri kopi",
@@ -477,7 +477,7 @@ export const programBisnis: Program = {
     {
       tanya: "Berapa biayanya dan kapan jadwalnya?",
       jawab:
-        `Angkatan terdekat mulai ${angkatanTerdekat.mulai}, dengan batas daftar ${angkatanTerdekat.batasDaftar}. Biayanya Rp3.950.000 untuk Professional dan Rp5.950.000 untuk Business Launch, sudah termasuk alat dan bahan praktik. DP 50%, lalu lunas sebelum kelas mulai. ${promo}`,
+        `Kelas dibuka sebulan sekali sepanjang 2027, kecuali saat puasa dan Lebaran. Semua tanggalnya ada di halaman Program. Biayanya Rp3.950.000 untuk Professional dan Rp5.950.000 untuk Business Launch, sudah termasuk alat dan bahan praktik. DP 50%, lalu lunas sebelum kelas mulai. ${promo}`,
     },
   ],
 };

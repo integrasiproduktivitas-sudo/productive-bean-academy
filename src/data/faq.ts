@@ -1,6 +1,4 @@
 import { lokasiPraktik } from "@/config/situs";
-import { angkatanTerdekat } from "@/data/jadwal";
-import { kelasGratisTerdekat } from "@/data/kelas-gratis";
 
 export type TanyaJawab = { tanya: string; jawab: string };
 
@@ -19,7 +17,7 @@ export const faqUmum: TanyaJawab[] = [
   {
     tanya: "Bisa coba kelasnya dulu sebelum mendaftar?",
     jawab:
-      `Bisa. Ada kelas percobaan gratis selama 90 menit supaya kamu bisa merasakan suasana belajarnya dulu. Yang terdekat ${kelasGratisTerdekat.tanggal}. Daftar lewat WhatsApp.`,
+      `Bisa. Ada kelas percobaan gratis selama 90 menit supaya kamu bisa merasakan suasana belajarnya dulu. Tanggalnya mengikuti jadwal tiap angkatan di halaman Program. Daftar lewat WhatsApp.`,
   },
   {
     tanya: "Apakah kelasnya langsung praktik?",
@@ -57,6 +55,6 @@ export const faqUmum: TanyaJawab[] = [
   {
     tanya: "Berapa biaya, durasi, dan jadwalnya?",
     jawab:
-      `Angkatan terdekat mulai ${angkatanTerdekat.mulai}. Durasinya 1 sampai 10 hari kelas, mengikuti paket yang kamu pilih. Biayanya Rp750.000 sampai Rp5.950.000, dengan DP 50% kecuali Starter yang langsung lunas. Harga tiap paket dan tanggal lengkapnya ada di halaman Program.`,
+      `Kelas dibuka sebulan sekali sepanjang 2027, kecuali saat puasa dan Lebaran. Durasinya 1 sampai 10 hari kelas, mengikuti paket yang kamu pilih. Biayanya Rp750.000 sampai Rp5.950.000, dengan DP 50% kecuali Starter yang langsung lunas. Harga tiap paket dan tanggal lengkapnya ada di halaman Program.`,
   },
 ];

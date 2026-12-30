@@ -23,6 +23,9 @@ import { programBarista, programBisnis, semuaProgram } from "@/data/program";
 import { cn, gabung, rupiah } from "@/lib/utils";
 import { metadataHalaman } from "@/lib/seo";
 
+/** Diperbarui tiap jam supaya angkatan yang lewat turun sendiri. */
+export const revalidate = 3600;
+
 export const metadata = {
   ...metadataHalaman(situs.nama, situs.deskripsi, "/"),
   title: { absolute: `${situs.nama} by ${induk.nama}: sekolah barista dan bisnis kopi` },

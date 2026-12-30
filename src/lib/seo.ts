@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { induk, kantor, kontak, situs, sosial, tempatPraktik } from "@/config/situs";
-import { angkatanTerdekat } from "@/data/jadwal";
+import { angkatanTerbuka, bulan, hariKelas, lamaPaket } from "@/data/jadwal";
 import { jangkarPaket, type Program } from "@/data/program";
 
 export function metadataHalaman(judul: string, deskripsi: string, jalur: string): Metadata {
@@ -66,12 +66,12 @@ export function ldKursus(p: Program) {
       priceCurrency: "IDR",
       url: `${situs.url}/program/${p.slug}#${jangkarPaket(k.nama)}`,
     })),
-    hasCourseInstance: p.paket.map((k) => ({
+    hasCourseInstance: angkatanTerbuka().map((a) => ({
       "@type": "CourseInstance",
-      name: `Paket ${k.nama}`,
-      description: k.ringkas,
+      name: `Angkatan ${bulan(a.mulai)}`,
       courseMode: "Onsite",
-      startDate: angkatanTerdekat.mulaiIso,
+      startDate: a.mulai,
+      endDate: hariKelas(a.mulai, Math.max(...p.paket.map((k) => lamaPaket[k.nama].hari))),
       location: { "@type": "Place", name: situs.nama, address: alamatLd(tempatPraktik) },
     })),
     teaches: p.modul.map((m) => m.judul),
