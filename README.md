@@ -20,6 +20,8 @@ Versi produksi: `npm run build` lalu `npm start`.
 | Program: materi, alat, paket, biaya, jadwal, mentor, sertifikat, FAQ program | `src/data/program.ts` |
 | FAQ beranda | `src/data/faq.ts` |
 | Foto (versi kecilnya dibuat otomatis saat build) | `src/assets` |
+| Kuis paket di Beranda | `src/data/kuis.ts` |
+| Cuplikan modul di Beranda | `src/data/modul.ts` (gambar di `src/assets/modul`) |
 | Kelas gratis | `src/data/kelas-gratis.ts` |
 | Manfaat peserta dan alumni | `src/data/manfaat.ts` (logo di `src/assets/logo`) |
 | Logo mitra | `src/data/mitra.ts` |

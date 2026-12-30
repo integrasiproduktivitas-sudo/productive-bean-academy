@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Ajakan } from "@/components/ajakan";
 import { AngkaPasar } from "@/components/angka-pasar";
 import { FotoBerlabel } from "@/components/foto-berlabel";
+import { KalkulatorCup } from "@/components/kalkulator-cup";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { daftarAlumni } from "@/data/alumni";
 import { foto } from "@/data/galeri";
@@ -94,6 +95,8 @@ export default function HalamanPeluang() {
           </div>
         </div>
       </section>
+
+      <KalkulatorCup program={programBisnis.nama} />
 
       <section className="seksi">
         <div className="wadah grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">

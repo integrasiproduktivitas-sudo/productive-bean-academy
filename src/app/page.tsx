@@ -1,6 +1,7 @@
 import { ArrowDownIcon, CheckIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { Ajakan } from "@/components/ajakan";
+import { CuplikanModul } from "@/components/cuplikan-modul";
 import { DaftarFaq } from "@/components/daftar-faq";
 import { FotoBerlabel } from "@/components/foto-berlabel";
 import { KartuAlumni } from "@/components/kartu-alumni";
@@ -8,6 +9,7 @@ import { Magang } from "@/components/magang";
 import { KelasGratis } from "@/components/kelas-gratis";
 import { ManfaatAlumni, ManfaatPeserta } from "@/components/manfaat";
 import { Mitra } from "@/components/mitra";
+import { KuisPaket } from "@/components/kuis-paket";
 import { KolaseHero } from "@/components/kolase-hero";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { AngkaPasar } from "@/components/angka-pasar";
@@ -25,6 +27,10 @@ export const metadata = {
   ...metadataHalaman(situs.nama, situs.deskripsi, "/"),
   title: { absolute: `${situs.nama} by ${induk.nama}: sekolah barista dan bisnis kopi` },
 };
+
+const infoPaket = Object.fromEntries(
+  semuaProgram.flatMap((p) => p.paket.map((k) => [k.nama, { program: p.nama, kuota: k.kuota }])),
+);
 
 export default function Beranda() {
   return (
@@ -113,6 +119,8 @@ export default function Beranda() {
         ))}
       </section>
 
+      <KuisPaket info={infoPaket} />
+
       <section id="manfaat" className="seksi scroll-mt-10 bg-white">
         <div className="wadah">
           <h2 className="max-w-[26ch]">Yang kamu dapat, dari kelas pertama sampai jadi alumni</h2>
@@ -193,6 +201,8 @@ export default function Beranda() {
           </Button>
         </div>
       </section>
+
+      <CuplikanModul />
 
       <section id="magang" className="seksi scroll-mt-10">
         <div className="wadah">
