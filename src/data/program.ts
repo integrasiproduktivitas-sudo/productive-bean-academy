@@ -61,7 +61,7 @@ export const caraBayar = (k: Paket) =>
   k.nama === "Starter" ? "Langsung lunas" : `DP ${rupiah(k.biaya * BAGIAN_DP)}`;
 
 export const aturanDp = "DP 50%, lalu lunas sebelum kelas mulai. Paket Starter langsung lunas.";
-export const promo = "Potongan 10% untuk lima pendaftar pertama.";
+export const promo = "Potongan 10% untuk lima pendaftar pertama di tiap angkatan.";
 export const naikPaket = "Dari Professional ke Business Launch cukup tambah Rp2.000.000, selama kuotanya masih ada.";
 
 export const labelInfo: Record<keyof Program["info"], string> = {
