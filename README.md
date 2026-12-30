@@ -22,6 +22,7 @@ Versi produksi: `npm run build` lalu `npm start`.
 | Foto (versi kecilnya dibuat otomatis saat build) | `src/assets` |
 | Kuis paket di Beranda | `src/data/kuis.ts` |
 | Cuplikan modul di Beranda | `src/data/modul.ts` (gambar di `src/assets/modul`) |
+| Lowongan barista (hanya lewat tautan khusus) | `src/data/lowongan.ts` |
 | Kelas gratis | `src/data/kelas-gratis.ts` |
 | Manfaat peserta dan alumni | `src/data/manfaat.ts` (logo di `src/assets/logo`) |
 | Logo mitra | `src/data/mitra.ts` |
