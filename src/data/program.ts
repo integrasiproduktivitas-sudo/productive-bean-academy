@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import { rupiah } from "@/lib/utils";
 import { lokasiPraktik } from "@/config/situs";
 import { angkatanTerdekat } from "@/data/jadwal";
 import type { TanyaJawab } from "@/data/faq";
@@ -13,8 +14,8 @@ export type Paket = {
   cocok: string;
   lama: string;
   kuota: string;
-  /** Isi setelah harga pasti, misalnya "Rp1.000.000". Selama kosong, yang tampil tautan tanya biaya. */
-  biaya?: string;
+  /** Harga dalam rupiah. DP, FAQ, dan data untuk Google ikut berubah dari angka ini. */
+  biaya: number;
   kegiatan: { kapan: string; isi: string }[];
   bisa: string[];
   dukungan: string;
@@ -53,6 +54,15 @@ export type Program = {
   };
   faq: TanyaJawab[];
 };
+
+/** Bagian harga yang dibayar sebagai DP. Starter langsung lunas. */
+const BAGIAN_DP = 0.5;
+export const caraBayar = (k: Paket) =>
+  k.nama === "Starter" ? "Langsung lunas" : `DP ${rupiah(k.biaya * BAGIAN_DP)}`;
+
+export const aturanDp = "DP 50%, lalu lunas sebelum kelas mulai. Paket Starter langsung lunas.";
+export const promo = "Potongan 10% untuk lima pendaftar pertama.";
+export const naikPaket = "Dari Professional ke Business Launch cukup tambah Rp2.000.000, selama kuotanya masih ada.";
 
 export const labelInfo: Record<keyof Program["info"], string> = {
   durasi: "Durasi",
@@ -168,6 +178,7 @@ export const programBarista: Program = {
       cocok: "Kamu yang penasaran dengan kopi dan belum yakin mau mendalaminya.",
       lama: "1 hari",
       kuota: "Maksimal 15 peserta",
+      biaya: 750_000,
       kegiatan: [
         {
           kapan: "Hari 1",
@@ -184,6 +195,7 @@ export const programBarista: Program = {
       cocok: "Kamu yang ingin bisa membuat kopi susu sendiri, di rumah atau sebagai bekal awal bekerja.",
       lama: "3 hari",
       kuota: "Maksimal 12 peserta mulai hari ke-2",
+      biaya: 1_750_000,
       kegiatan: [
         { kapan: "Hari 1", isi: "Mengenal kopi, mencicipi, dan espresso pertama." },
         {
@@ -206,6 +218,7 @@ export const programBarista: Program = {
       cocok: "Kamu yang ingin melamar kerja sebagai barista dan butuh pengalaman nyata.",
       lama: "7 hari kelas, lalu 7 hari magang",
       kuota: "Maksimal 8 peserta mulai hari ke-4",
+      biaya: 3_250_000,
       kegiatan: [
         { kapan: "Hari 1–3", isi: "Mengenal kopi, espresso, busa susu, dan latte art dasar." },
         { kapan: "Hari 4", isi: "Kalibrasi grinder dan membuat enam shot yang konsisten." },
@@ -231,7 +244,7 @@ export const programBarista: Program = {
   info: {
     durasi: "Starter 1 hari, Basic 3 hari, Intensive 7 hari ditambah magang 7 hari",
     jadwal: `Mulai ${angkatanTerdekat.mulai}, pukul ${angkatanTerdekat.jam}`,
-    biaya: "Mengikuti paket. Bisa bayar DP dulu, lalu lunas sebelum pelatihan dimulai",
+    biaya: "Rp750.000 sampai Rp3.250.000, mengikuti paket. DP 50%, kecuali Starter yang langsung lunas",
     lokasiPraktik,
     mentor: "Praktisi industri kopi",
     sertifikat: "Sertifikat Pelatihan Barista Profesional",
@@ -270,7 +283,7 @@ export const programBarista: Program = {
     {
       tanya: "Berapa biayanya dan kapan jadwalnya?",
       jawab:
-        `Angkatan terdekat mulai ${angkatanTerdekat.mulai}, dengan batas daftar ${angkatanTerdekat.batasDaftar}. Biayanya mengikuti paket yang kamu pilih: Starter, Basic, atau Intensive. Bisa bayar DP dulu, lalu lunas sebelum pelatihan dimulai. Kirim pesan WhatsApp untuk rincian biaya.`,
+        `Angkatan terdekat mulai ${angkatanTerdekat.mulai}, dengan batas daftar ${angkatanTerdekat.batasDaftar}. Biayanya Rp750.000 untuk Starter, Rp1.750.000 untuk Basic, dan Rp3.250.000 untuk Intensive. ${aturanDp} ${promo}`,
     },
     {
       tanya: "Bagaimana kalau saya batal ikut?",
@@ -382,6 +395,7 @@ export const programBisnis: Program = {
       cocok: "Kamu yang ingin punya usaha kopi, tetapi masih menyiapkan konsep atau modalnya.",
       lama: "10 hari kelas",
       kuota: "Maksimal 8 peserta mulai hari ke-4",
+      biaya: 3_950_000,
       kegiatan: [
         { kapan: "Hari 1–7", isi: "Semua materi barista, dari mengenal kopi sampai ujian praktik." },
         { kapan: "Hari 8", isi: "Model usaha, calon pembeli, pembeda kedai, dan kartu resep." },
@@ -402,6 +416,7 @@ export const programBisnis: Program = {
       cocok: "Kamu yang berencana membuka usaha kopi dalam 1–3 bulan.",
       lama: "10 hari kelas, lalu 14 hari magang",
       kuota: "Maksimal 8 peserta mulai hari ke-4",
+      biaya: 5_950_000,
       kegiatan: [
         { kapan: "Hari 1–10", isi: "Semua materi barista dan bisnis, sama seperti Professional." },
         { kapan: "Magang minggu 1", isi: "Bekerja di balik bar Rata Coffee, dari kasir sampai satu shift penuh." },
@@ -424,11 +439,11 @@ export const programBisnis: Program = {
     },
   ],
   catatanPaket:
-    "Peserta Professional bisa naik ke Business Launch dengan membayar selisih biaya, selama kuotanya masih ada.",
+    `Mau naik paket? ${naikPaket}`,
   info: {
     durasi: "10 hari kelas. Business Launch ditambah magang 14 hari",
     jadwal: `Mulai ${angkatanTerdekat.mulai}, pukul ${angkatanTerdekat.jam}`,
-    biaya: "Mengikuti paket. Alat dan bahan praktik sudah termasuk",
+    biaya: "Rp3.950.000 atau Rp5.950.000, mengikuti paket. DP 50%. Alat dan bahan praktik sudah termasuk",
     lokasiPraktik,
     mentor: "Praktisi industri kopi",
     sertifikat: "Sertifikat Program Barista & Bisnis Kopi",
@@ -462,7 +477,7 @@ export const programBisnis: Program = {
     {
       tanya: "Berapa biayanya dan kapan jadwalnya?",
       jawab:
-        `Angkatan terdekat mulai ${angkatanTerdekat.mulai}, dengan batas daftar ${angkatanTerdekat.batasDaftar}. Biayanya mengikuti paket yang kamu pilih: Professional atau Business Launch. Alat dan bahan praktik sudah termasuk. Kirim pesan WhatsApp untuk rincian biaya.`,
+        `Angkatan terdekat mulai ${angkatanTerdekat.mulai}, dengan batas daftar ${angkatanTerdekat.batasDaftar}. Biayanya Rp3.950.000 untuk Professional dan Rp5.950.000 untuk Business Launch, sudah termasuk alat dan bahan praktik. DP 50%, lalu lunas sebelum kelas mulai. ${promo}`,
     },
   ],
 };

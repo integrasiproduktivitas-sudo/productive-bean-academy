@@ -7,7 +7,7 @@ import { saranPaket, tujuanKuis, type NamaPaket } from "@/data/kuis";
 import { cn } from "@/lib/utils";
 
 /** `info` dikirim dari halaman supaya data program tidak ikut terunduh ke HP pengunjung. */
-export function KuisPaket({ info }: { info: Record<string, { program: string; kuota: string }> }) {
+export function KuisPaket({ info }: { info: Record<string, { program: string; kuota: string; biaya: string }> }) {
   const [tujuan, setTujuan] = useState(1);
   const [pilihan, setPilihan] = useState(1);
   const t = tujuanKuis[tujuan];
@@ -45,7 +45,7 @@ export function KuisPaket({ info }: { info: Record<string, { program: string; ku
               {nama}
             </h3>
             <p className="mt-2 font-semibold">
-              {info[nama].program}. {info[nama].kuota}.
+              {info[nama].program}. {info[nama].kuota}. Biaya {info[nama].biaya}.
             </p>
             <p className="mt-4">{saran.alasan}</p>
             <ul className="mt-5 mb-7">

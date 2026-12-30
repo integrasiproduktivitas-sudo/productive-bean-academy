@@ -57,6 +57,6 @@ export const faqUmum: TanyaJawab[] = [
   {
     tanya: "Berapa biaya, durasi, dan jadwalnya?",
     jawab:
-      `Angkatan terdekat mulai ${angkatanTerdekat.mulai}. Durasinya 1 sampai 10 hari kelas, mengikuti paket yang kamu pilih. Tanggal lengkapnya ada di halaman Program. Untuk rincian biaya, kirim pesan WhatsApp. Konsultasinya gratis.`,
+      `Angkatan terdekat mulai ${angkatanTerdekat.mulai}. Durasinya 1 sampai 10 hari kelas, mengikuti paket yang kamu pilih. Biayanya Rp750.000 sampai Rp5.950.000, dengan DP 50% kecuali Starter yang langsung lunas. Harga tiap paket dan tanggal lengkapnya ada di halaman Program.`,
   },
 ];

@@ -15,7 +15,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { labelInfo, programBarista, programBisnis, semuaProgram, type Program } from "@/data/program";
-import { gabung } from "@/lib/utils";
+import { gabung, rupiah } from "@/lib/utils";
 import { metadataHalaman } from "@/lib/seo";
 
 export const metadata = metadataHalaman(
@@ -31,7 +31,7 @@ export default function HalamanProgram() {
   return (
     <>
       <KepalaHalaman
-        judul="Jadwal kelas dan perbandingan program"
+        judul="Jadwal, biaya, dan perbandingan program"
         teks="Lihat tanggal mulainya dulu. Mau bekerja di balik bar, atau mengelola kedainya? Lihat perbedaannya, lalu konsultasikan pilihanmu."
       />
       <Jadwal />
@@ -68,7 +68,7 @@ export default function HalamanProgram() {
               ))}
               <JudulGrup>Pelaksanaan</JudulGrup>
               <Baris judul="Magang" nilai={(p) => p.magang.singkat} />
-              <Baris judul="Paket" nilai={(p) => p.paket.map((k) => k.nama).join(", ")} />
+              <Baris judul="Paket" nilai={(p) => p.paket.map((k) => `${k.nama} ${rupiah(k.biaya)}`).join(", ")} />
               {(Object.keys(labelInfo) as (keyof Program["info"])[]).map((k) => (
                 <Baris key={k} judul={labelInfo[k]} nilai={(p) => p.info[k]} />
               ))}

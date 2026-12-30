@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { induk, kantor, kontak, situs, sosial, tempatPraktik } from "@/config/situs";
 import { angkatanTerdekat } from "@/data/jadwal";
-import type { Program } from "@/data/program";
+import { jangkarPaket, type Program } from "@/data/program";
 
 export function metadataHalaman(judul: string, deskripsi: string, jalur: string): Metadata {
   return {
@@ -50,7 +50,6 @@ export const ldOrganisasi = {
   },
 };
 
-/** Angka biaya belum ada. Setelah ada, tambahkan `offers` di sini. */
 export function ldKursus(p: Program) {
   return {
     "@context": "https://schema.org",
@@ -59,6 +58,14 @@ export function ldKursus(p: Program) {
     description: p.deskripsiSeo,
     url: `${situs.url}/program/${p.slug}`,
     inLanguage: "id",
+    offers: p.paket.map((k) => ({
+      "@type": "Offer",
+      name: `Paket ${k.nama}`,
+      category: "Paid",
+      price: k.biaya,
+      priceCurrency: "IDR",
+      url: `${situs.url}/program/${p.slug}#${jangkarPaket(k.nama)}`,
+    })),
     hasCourseInstance: p.paket.map((k) => ({
       "@type": "CourseInstance",
       name: `Paket ${k.nama}`,

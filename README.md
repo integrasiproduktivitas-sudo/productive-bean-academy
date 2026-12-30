@@ -23,7 +23,7 @@ Versi produksi: `npm run build` lalu `npm start`.
 | Kuis paket di Beranda | `src/data/kuis.ts` |
 | Cuplikan modul di Beranda | `src/data/modul.ts` (gambar di `src/assets/modul`) |
 | Lowongan barista (hanya lewat tautan khusus) | `src/data/lowongan.ts` |
-| Rincian dan biaya tiap paket (isi `biaya`) | `src/data/program.ts` |
+| Rincian, biaya, DP, dan promo tiap paket | `src/data/program.ts` |
 | Jadwal angkatan | `src/data/jadwal.ts` |
 | Porsi praktik tiap paket | `src/data/praktik.ts` |
 | Bahan dan persiapan kelas | `src/data/persiapan.ts` |

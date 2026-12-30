@@ -1,9 +1,12 @@
-import { jangkarPaket, type Paket } from "@/data/program";
+import { aturanDp, caraBayar, jangkarPaket, promo, type Paket } from "@/data/program";
+import { rupiah } from "@/lib/utils";
 import { tautanPesan } from "@/lib/whatsapp";
 
 export function RincianPaket({ paket }: { paket: Paket[] }) {
   return (
     <>
+      <p className="mt-5 inline-block rounded-md bg-espresso px-4 py-2.5 font-bold text-krem">{promo}</p>
+      <p className="mt-4 max-w-[60ch]">{paket.some((k) => k.nama === "Starter") ? aturanDp : "DP 50%, lalu lunas sebelum kelas mulai."}</p>
       <nav aria-label="Pilih paket" className="mt-6 flex flex-wrap gap-2.5">
         {paket.map((k) => (
           <a key={k.nama} href={`#${jangkarPaket(k.nama)}`} className="inline-flex min-h-12 items-center rounded-md border-2 border-espresso px-5 font-bold">
@@ -20,18 +23,18 @@ export function RincianPaket({ paket }: { paket: Paket[] }) {
             <Fakta judul="Lama">{k.lama}</Fakta>
             <Fakta judul="Peserta">{k.kuota}</Fakta>
             <Fakta judul="Biaya">
-              {k.biaya ?? (
-                <a
-                  href={tautanPesan(`saya ingin tahu biaya dan jadwal paket ${k.nama}.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block py-1 underline decoration-kuning decoration-4 underline-offset-6"
-                >
-                  Tanya biaya<span className="sr-only"> paket {k.nama} lewat WhatsApp (tab baru)</span>
-                </a>
-              )}
+              <span className="text-xl">{rupiah(k.biaya)}</span>
+              <span className="block text-[0.9375rem] font-normal">{caraBayar(k)}</span>
             </Fakta>
           </dl>
+          <a
+            href={tautanPesan(`saya ingin daftar paket ${k.nama}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex min-h-12 items-center rounded-md bg-kuning px-6 font-bold text-espresso-tua"
+          >
+            Daftar paket {k.nama}<span className="sr-only"> lewat WhatsApp (tab baru)</span>
+          </a>
           <h4 className="mt-8 text-xl font-extrabold tracking-tight">Kegiatannya</h4>
           <ol className="mt-3">
             {k.kegiatan.map((g) => (

@@ -1,23 +1,23 @@
 import Link from "next/link";
 import { tempatPraktik } from "@/config/situs";
 import { angkatanBerikutnya, angkatanTerdekat as a } from "@/data/jadwal";
-import { jangkarPaket, semuaProgram } from "@/data/program";
+import { aturanDp, caraBayar, jangkarPaket, naikPaket, promo, semuaProgram } from "@/data/program";
+import { rupiah } from "@/lib/utils";
 import { tautanPesan } from "@/lib/whatsapp";
 
 const tautan = "inline-block py-2.5 font-bold underline decoration-kuning decoration-4 underline-offset-6";
 const paketDari = Object.fromEntries(
   semuaProgram.flatMap((p) => p.paket.map((k) => [k.nama, { ...k, alamat: `/program/${p.slug}#${jangkarPaket(k.nama)}` }])),
 );
-const kolom = "md:grid md:grid-cols-[1.3fr_1fr_1.2fr_1fr_auto] md:items-center md:gap-x-6";
+const kolom = "md:grid md:grid-cols-[1.3fr_1fr_1.2fr_1fr_1.1fr_auto] md:items-center md:gap-x-6";
 
 export function Jadwal() {
   return (
     <section id="jadwal" className="seksi scroll-mt-10 bg-white">
       <div className="wadah">
-        <h2>Jadwal kelas 2027</h2>
+        <h2>Jadwal dan biaya kelas 2027</h2>
         <p className="mt-4 max-w-[62ch] text-lg">
-          Semua paket mulai di hari yang sama. Yang berbeda adalah sampai hari ke berapa kamu belajar. Bisa
-          bayar DP dulu, lalu lunas sebelum kelas mulai.
+          Semua paket mulai di hari yang sama. Yang berbeda adalah sampai hari ke berapa kamu belajar.
         </p>
 
         <h3 className="mt-12 text-2xl md:text-3xl">Mulai {a.mulai}</h3>
@@ -35,20 +35,25 @@ export function Jadwal() {
               <p>{p.lama}</p>
               <p>Selesai {p.selesai}</p>
               <p className="font-semibold">{p.magang}</p>
-              {paketDari[p.nama].biaya ? (
-                <p className="font-bold">{paketDari[p.nama].biaya}</p>
-              ) : (
-                <a
-                  href={tautanPesan(`saya ingin daftar paket ${p.nama} ${a.sebutan}. Berapa biayanya?`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={tautan}
-                >
-                  Tanya biaya<span className="sr-only"> paket {p.nama} lewat WhatsApp (tab baru)</span>
-                </a>
-              )}
+              <p>
+                <b className="text-lg">{rupiah(paketDari[p.nama].biaya)}</b>
+                <span className="block text-[0.9375rem]">{caraBayar(paketDari[p.nama])}</span>
+              </p>
+              <a
+                href={tautanPesan(`saya ingin daftar paket ${p.nama} ${a.sebutan}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={tautan}
+              >
+                Daftar<span className="sr-only"> paket {p.nama} lewat WhatsApp (tab baru)</span>
+              </a>
             </li>
           ))}
+        </ul>
+        <p className="mt-6 inline-block rounded-md bg-kuning px-4 py-2.5 font-bold text-espresso-tua">{promo}</p>
+        <ul className="mt-5 max-w-[68ch] list-disc space-y-1 pl-5 marker:text-espresso/60">
+          <li><b>Cara bayar:</b> {aturanDp}</li>
+          <li><b>Naik paket:</b> {naikPaket}</li>
         </ul>
         <p className="mt-5 max-w-[68ch]">
           Kursi: 15 peserta di hari pertama, 12 mulai hari kedua, dan 8 mulai hari keempat. Kelas mengikuti

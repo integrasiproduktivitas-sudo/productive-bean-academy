@@ -20,7 +20,7 @@ import { daftarAlumni } from "@/data/alumni";
 import { faqUmum } from "@/data/faq";
 import { foto } from "@/data/galeri";
 import { programBarista, programBisnis, semuaProgram } from "@/data/program";
-import { cn, gabung } from "@/lib/utils";
+import { cn, gabung, rupiah } from "@/lib/utils";
 import { metadataHalaman } from "@/lib/seo";
 
 export const metadata = {
@@ -29,7 +29,7 @@ export const metadata = {
 };
 
 const infoPaket = Object.fromEntries(
-  semuaProgram.flatMap((p) => p.paket.map((k) => [k.nama, { program: p.nama, kuota: k.kuota }])),
+  semuaProgram.flatMap((p) => p.paket.map((k) => [k.nama, { program: p.nama, kuota: k.kuota, biaya: rupiah(k.biaya) }])),
 );
 
 export default function Beranda() {

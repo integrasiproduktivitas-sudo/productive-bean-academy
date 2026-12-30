@@ -11,3 +11,5 @@ export function gabung(daftar: string[]) {
     .map((t, i) => (i === 0 || /^[A-Z]{2}/.test(t) ? t : t[0].toLowerCase() + t.slice(1)))
     .join(", ");
 }
+
+export const rupiah = (n: number) => `Rp${String(n).replace(/\B(?=(\d{3})+$)/g, ".")}`;
