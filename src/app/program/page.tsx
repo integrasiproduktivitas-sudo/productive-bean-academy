@@ -1,6 +1,7 @@
 import { CheckIcon, MinusIcon } from "lucide-react";
 import Link from "next/link";
 import { Ajakan } from "@/components/ajakan";
+import { Jadwal } from "@/components/jadwal";
 import { KepalaHalaman } from "@/components/kepala-halaman";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import { Button } from "@/components/ui/button";
@@ -30,11 +31,13 @@ export default function HalamanProgram() {
   return (
     <>
       <KepalaHalaman
-        judul="Bandingkan kedua program"
-        teks="Mau bekerja di balik bar, atau mengelola kedainya? Lihat perbedaannya, lalu konsultasikan pilihanmu."
+        judul="Jadwal kelas dan perbandingan program"
+        teks="Lihat tanggal mulainya dulu. Mau bekerja di balik bar, atau mengelola kedainya? Lihat perbedaannya, lalu konsultasikan pilihanmu."
       />
+      <Jadwal />
       <section className="seksi">
         <div className="wadah">
+          <h2 className="mb-10">Bandingkan kedua program</h2>
           <Table className="table-fixed text-sm sm:text-base">
             <TableCaption className="sr-only">
               Perbandingan Program Barista Profesional dan Program Barista & Bisnis Kopi

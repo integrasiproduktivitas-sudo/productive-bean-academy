@@ -7,6 +7,9 @@ import { DaftarFaq } from "@/components/daftar-faq";
 import { JsonLd } from "@/components/json-ld";
 import { ManfaatAlumni } from "@/components/manfaat";
 import { Magang } from "@/components/magang";
+import { PersiapanKelas } from "@/components/persiapan-kelas";
+import { PraktikTiapPaket } from "@/components/praktik-tiap-paket";
+import { RincianPaket } from "@/components/rincian-paket";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 import {
   cariProgram,
@@ -71,7 +74,7 @@ export default async function DetailProgram({ params }: PageProps<"/program/[slu
       </section>
 
       <div className="wadah grid gap-14 py-14 md:py-20 lg:grid-cols-[1fr_22rem] lg:gap-16">
-        <div className="space-y-16 md:space-y-20">
+        <div className="min-w-0 space-y-16 md:space-y-20">
           <section>
             <h2>Untuk siapa</h2>
             <ul className="mt-6 flex flex-wrap gap-2.5">
@@ -99,25 +102,15 @@ export default async function DetailProgram({ params }: PageProps<"/program/[slu
             <DaftarModul modul={p.modul} />
           </section>
 
-          <section>
+          <section id="paket" className="scroll-mt-10">
             <h2>Pilihan paket</h2>
-            <p className="mt-5 max-w-[60ch]">{p.catatanPaket}</p>
-            <ul className="mt-6 border-t border-espresso/25">
-              {p.paket.map((k) => (
-                <li key={k.nama} className="grid gap-x-8 gap-y-2 border-b border-espresso/25 py-6 md:grid-cols-[1fr_1.35fr]">
-                  <div>
-                    <h3 className="text-xl">{k.nama}</h3>
-                    <p className="mt-1 font-semibold text-muted-foreground">{k.kuota}</p>
-                  </div>
-                  <ul className="list-disc space-y-1 pl-5 marker:text-espresso/60">
-                    {k.isi.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-5 max-w-[60ch]">
+              Semua paket mendapat Modul Barista, bahan praktik, dan sertifikat pelatihan. {p.catatanPaket}
+            </p>
+            <RincianPaket paket={p.paket} />
           </section>
+
+          {!bisnis && <PraktikTiapPaket />}
 
           <section>
             <h2>Setelah program</h2>
@@ -130,6 +123,8 @@ export default async function DetailProgram({ params }: PageProps<"/program/[slu
               ))}
             </ul>
           </section>
+
+          <PersiapanKelas program={p.slug} />
 
           <section>
             <h2>{bisnis ? "Alat dan bahan yang dipakai" : "Alat yang dipakai"}</h2>
@@ -217,7 +212,8 @@ function InfoProgram({ p }: { p: Program }) {
           </div>
         ))}
       </dl>
-      <TombolWhatsApp program={p.nama} className="mt-6 w-full">Tanyakan sekarang</TombolWhatsApp>
+      <Link href="/program#jadwal" className="mt-4 inline-block py-2 font-bold underline underline-offset-4">Lihat jadwal lengkap</Link>
+      <TombolWhatsApp program={p.nama} className="mt-4 w-full">Tanyakan sekarang</TombolWhatsApp>
     </aside>
   );
 }

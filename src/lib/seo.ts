@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { induk, kantor, kontak, situs, sosial, tempatPraktik } from "@/config/situs";
+import { angkatanTerdekat } from "@/data/jadwal";
 import type { Program } from "@/data/program";
 
 export function metadataHalaman(judul: string, deskripsi: string, jalur: string): Metadata {
@@ -49,10 +50,7 @@ export const ldOrganisasi = {
   },
 };
 
-/**
- * Angka biaya dan tanggal kelas belum ada, jadi belum dimasukkan.
- * Setelah ada, tambahkan `offers` dan `hasCourseInstance` di sini.
- */
+/** Angka biaya belum ada. Setelah ada, tambahkan `offers` di sini. */
 export function ldKursus(p: Program) {
   return {
     "@context": "https://schema.org",
@@ -61,6 +59,14 @@ export function ldKursus(p: Program) {
     description: p.deskripsiSeo,
     url: `${situs.url}/program/${p.slug}`,
     inLanguage: "id",
+    hasCourseInstance: p.paket.map((k) => ({
+      "@type": "CourseInstance",
+      name: `Paket ${k.nama}`,
+      description: k.ringkas,
+      courseMode: "Onsite",
+      startDate: angkatanTerdekat.mulaiIso,
+      location: { "@type": "Place", name: situs.nama, address: alamatLd(tempatPraktik) },
+    })),
     teaches: p.modul.map((m) => m.judul),
     audience: { "@type": "EducationalAudience", educationalRole: "student", audienceType: p.untuk.join(", ") },
     provider: { "@type": "EducationalOrganization", "@id": idOrganisasi, name: situs.nama, url: situs.url },

@@ -1,12 +1,25 @@
 import type { StaticImageData } from "next/image";
 import { lokasiPraktik } from "@/config/situs";
+import { angkatanTerdekat } from "@/data/jadwal";
 import type { TanyaJawab } from "@/data/faq";
 import fotoEspresso from "@/assets/galeri/kelas-mesin-espresso.jpg";
 import fotoMesin from "@/assets/galeri/latihan-grinder-mesin.jpg";
 
 export type Modul = { judul: string; isi: string[] };
 
-export type Paket = { nama: string; kuota: string; isi: string[] };
+export type Paket = {
+  nama: string;
+  ringkas: string;
+  cocok: string;
+  lama: string;
+  kuota: string;
+  /** Isi setelah harga pasti, misalnya "Rp1.000.000". Selama kosong, yang tampil tautan tanya biaya. */
+  biaya?: string;
+  kegiatan: { kapan: string; isi: string }[];
+  bisa: string[];
+  dukungan: string;
+  belum: string;
+};
 
 export type Program = {
   slug: string;
@@ -27,7 +40,7 @@ export type Program = {
   alat: string[];
   catatanAlat: string;
   foto: { src: StaticImageData; alt: string; label: string; posisi?: string };
-  /** Sumber: FAQ tiap program di linkproductive.com */
+  /** Sumber: berkas 8-penjelasan-paket dari pemilik */
   paket: Paket[];
   catatanPaket: string;
   info: {
@@ -151,40 +164,73 @@ export const programBarista: Program = {
   paket: [
     {
       nama: "Starter",
+      ringkas: "Kenalan dengan kopi dalam satu hari, lalu pulang setelah membuat espresso pertamamu.",
+      cocok: "Kamu yang penasaran dengan kopi dan belum yakin mau mendalaminya.",
+      lama: "1 hari",
       kuota: "Maksimal 15 peserta",
-      isi: [
-        "Praktik dasar dan pengenalan ekstraksi espresso",
-        "Sertifikat pelatihan",
-        "Masuk grup alumni",
+      kegiatan: [
+        {
+          kapan: "Hari 1",
+          isi: "Mengenal jenis dan proses kopi, mencicipi tiga kopi, lalu mencoba enam langkah membuat espresso. Busa susu dan seduh V60 dicontohkan mentor.",
+        },
       ],
+      bisa: ["Menyebut perbedaan rasa kopi", "Membuat espresso dengan panduan", "Menjaga kebersihan dasar di bar"],
+      dukungan: "Masuk grup alumni, dengan info lowongan kerja.",
+      belum: "Praktik busa susu, seduh manual, dan konsultasi mentor.",
     },
     {
       nama: "Basic",
-      kuota: "Maksimal 12 peserta",
-      isi: [
-        "Praktik espresso dan steaming susu",
-        "Penilaian singkat (mini assessment)",
-        "Sertifikat pelatihan",
-        "Konsultasi 7 hari setelah pelatihan",
+      ringkas: "Belajar dua dasar minuman kedai: espresso yang rasanya pas dan susu yang busanya halus.",
+      cocok: "Kamu yang ingin bisa membuat kopi susu sendiri, di rumah atau sebagai bekal awal bekerja.",
+      lama: "3 hari",
+      kuota: "Maksimal 12 peserta mulai hari ke-2",
+      kegiatan: [
+        { kapan: "Hari 1", isi: "Mengenal kopi, mencicipi, dan espresso pertama." },
+        {
+          kapan: "Hari 2",
+          isi: "Berlatih espresso berulang, lalu memperbaiki rasa yang terlalu asam atau pahit. Kalibrasi grinder dicontohkan mentor.",
+        },
+        { kapan: "Hari 3", isi: "Steaming susu, latte art pola hati, dan penilaian singkat 15 menit bersama mentor." },
       ],
+      bisa: [
+        "Membuat espresso sesuai resep",
+        "Mengenali rasa yang salah dan cara memperbaikinya",
+        "Membuat busa susu yang halus untuk latte",
+      ],
+      dukungan: "Konsultasi dengan mentor selama 7 hari.",
+      belum: "Praktik seduh manual, simulasi kedai, dan magang.",
     },
     {
       nama: "Intensive",
-      kuota: "Maksimal 8 peserta",
-      isi: [
-        "Latihan kalibrasi, konsistensi shot, dan simulasi antrean",
-        "Magang 7 hari di Rata Coffee setelah materi selesai",
-        "Penilaian singkat dan masukan pribadi yang lebih rinci",
-        "Sertifikat dan keterangan kompetensi praktik",
-        "Konsultasi 30 hari setelah pelatihan",
+      ringkas: "Latihan lengkap di kelas kecil, lalu bekerja sungguhan di kedai selama tujuh hari.",
+      cocok: "Kamu yang ingin melamar kerja sebagai barista dan butuh pengalaman nyata.",
+      lama: "7 hari kelas, lalu 7 hari magang",
+      kuota: "Maksimal 8 peserta mulai hari ke-4",
+      kegiatan: [
+        { kapan: "Hari 1–3", isi: "Mengenal kopi, espresso, busa susu, dan latte art dasar." },
+        { kapan: "Hari 4", isi: "Kalibrasi grinder dan membuat enam shot yang konsisten." },
+        { kapan: "Hari 5", isi: "Seduh manual: V60, French press, dan tubruk." },
+        { kapan: "Hari 6", isi: "Enam menu klasik, matcha dan teh, menu kreasi, serta modal per cup." },
+        { kapan: "Hari 7", isi: "Pelayanan, simulasi antrean, ujian praktik, dan kuis teori." },
+        {
+          kapan: "Magang",
+          isi: "Di Rata Coffee: kasir, espresso, menu susu, seduh manual, sampai memegang satu shift penuh.",
+        },
       ],
+      bisa: [
+        "Menjaga rasa minuman tetap sama",
+        "Melayani pelanggan dan menangani keluhan",
+        "Bekerja mengikuti SOP kedai",
+      ],
+      dukungan: "Konsultasi 30 hari, keterangan kompetensi praktik, dan pendampingan sebelum wawancara kerja.",
+      belum: "Materi bisnis dan surat rekomendasi magang.",
     },
   ],
   catatanPaket:
     "Semua paket memegang mesin espresso. Makin tinggi paketnya, makin banyak jam praktik dan makin kecil kelasnya.",
   info: {
-    durasi: "Mengikuti paket. Intensive ditambah magang 7 hari",
-    jadwal: "Dibuka per angkatan. Tanyakan tanggal terdekat lewat WhatsApp",
+    durasi: "Starter 1 hari, Basic 3 hari, Intensive 7 hari ditambah magang 7 hari",
+    jadwal: `Mulai ${angkatanTerdekat.mulai}, pukul ${angkatanTerdekat.jam}`,
     biaya: "Mengikuti paket. Bisa bayar DP dulu, lalu lunas sebelum pelatihan dimulai",
     lokasiPraktik,
     mentor: "Praktisi industri kopi",
@@ -224,7 +270,7 @@ export const programBarista: Program = {
     {
       tanya: "Berapa biayanya dan kapan jadwalnya?",
       jawab:
-        "Biayanya mengikuti paket yang kamu pilih: Starter, Basic, atau Intensive. Pembayaran bisa dicicil dengan DP, lalu dilunasi sebelum pelatihan dimulai. Kelas dibuka per angkatan, jadi kirim pesan WhatsApp untuk rincian biaya dan tanggal terdekat.",
+        `Angkatan terdekat mulai ${angkatanTerdekat.mulai}, dengan batas daftar ${angkatanTerdekat.batasDaftar}. Biayanya mengikuti paket yang kamu pilih: Starter, Basic, atau Intensive. Bisa bayar DP dulu, lalu lunas sebelum pelatihan dimulai. Kirim pesan WhatsApp untuk rincian biaya.`,
     },
     {
       tanya: "Bagaimana kalau saya batal ikut?",
@@ -332,30 +378,56 @@ export const programBisnis: Program = {
   paket: [
     {
       nama: "Professional",
-      kuota: "Maksimal 15 peserta",
-      isi: [
-        "Keterampilan barista dari dasar",
-        "Menyusun rencana bisnis kopi",
-        "Cocok untuk menyiapkan konsep atau bekerja dulu",
+      ringkas: "Keterampilan barista lengkap, ditambah tiga hari menyusun usaha kopimu di atas kertas.",
+      cocok: "Kamu yang ingin punya usaha kopi, tetapi masih menyiapkan konsep atau modalnya.",
+      lama: "10 hari kelas",
+      kuota: "Maksimal 8 peserta mulai hari ke-4",
+      kegiatan: [
+        { kapan: "Hari 1–7", isi: "Semua materi barista, dari mengenal kopi sampai ujian praktik." },
+        { kapan: "Hari 8", isi: "Model usaha, calon pembeli, pembeda kedai, dan kartu resep." },
+        { kapan: "Hari 9", isi: "HPP, harga jual, titik impas, arus kas, SOP, shift, dan alat." },
+        { kapan: "Hari 10", isi: "Merek, promosi, simulasi buka kedai, lalu presentasi rencana bisnis." },
       ],
+      bisa: [
+        "Menghitung HPP dan harga jual menu",
+        "Memperkirakan jumlah cup supaya tidak rugi",
+        "Menjelaskan rencana bisnis satu halaman",
+      ],
+      dukungan: "Modul Bisnis Kopi dan template hitungan tetap bisa kamu pakai.",
+      belum: "Magang, tinjauan rencana oleh mentor, dan mentoring lanjutan.",
     },
     {
       nama: "Business Launch",
-      kuota: "Maksimal 8–10 peserta",
-      isi: [
-        "Semua yang ada di paket Professional",
-        "Magang 14 hari di Rata Coffee, dengan surat rekomendasi magang",
-        "Rencana bisnis ditinjau mentor",
-        "Pendampingan menyiapkan usaha dan mentoring lanjutan setelah kelas",
-        "Cocok kalau kamu berencana buka usaha dalam 1–3 bulan",
+      ringkas: "Semua isi Professional, lalu belajar mengelola kedai dan didampingi menyiapkan pembukaan.",
+      cocok: "Kamu yang berencana membuka usaha kopi dalam 1–3 bulan.",
+      lama: "10 hari kelas, lalu 14 hari magang",
+      kuota: "Maksimal 8 peserta mulai hari ke-4",
+      kegiatan: [
+        { kapan: "Hari 1–10", isi: "Semua materi barista dan bisnis, sama seperti Professional." },
+        { kapan: "Magang minggu 1", isi: "Bekerja di balik bar Rata Coffee, dari kasir sampai satu shift penuh." },
+        {
+          kapan: "Magang minggu 2",
+          isi: "Belajar mengelola: jam ramai, stok, belanja, HPP, jadwal tim, dan memimpin shift.",
+        },
+        {
+          kapan: "Setelah magang",
+          isi: "Mentor meninjau rencana bisnismu dan menandai yang harus diperbaiki sebelum buka.",
+        },
       ],
+      bisa: [
+        "Mengatur stok, shift, dan kas harian",
+        "Menghitung usaha dengan angka belanja asli",
+        "Tahu apa yang harus dibereskan sebelum buka",
+      ],
+      dukungan: "Surat rekomendasi magang, pendampingan menyiapkan usaha, dan mentoring lanjutan.",
+      belum: "Modal usaha, sewa tempat, dan biaya izin.",
     },
   ],
   catatanPaket:
     "Peserta Professional bisa naik ke Business Launch dengan membayar selisih biaya, selama kuotanya masih ada.",
   info: {
-    durasi: "Mengikuti paket. Business Launch ditambah magang 14 hari",
-    jadwal: "Tanyakan tanggal kelas terdekat lewat WhatsApp",
+    durasi: "10 hari kelas. Business Launch ditambah magang 14 hari",
+    jadwal: `Mulai ${angkatanTerdekat.mulai}, pukul ${angkatanTerdekat.jam}`,
     biaya: "Mengikuti paket. Alat dan bahan praktik sudah termasuk",
     lokasiPraktik,
     mentor: "Praktisi industri kopi",
@@ -390,12 +462,14 @@ export const programBisnis: Program = {
     {
       tanya: "Berapa biayanya dan kapan jadwalnya?",
       jawab:
-        "Biayanya mengikuti paket yang kamu pilih: Professional atau Business Launch. Alat dan bahan praktik sudah termasuk. Kirim pesan WhatsApp untuk rincian biaya dan tanggal kelas terdekat.",
+        `Angkatan terdekat mulai ${angkatanTerdekat.mulai}, dengan batas daftar ${angkatanTerdekat.batasDaftar}. Biayanya mengikuti paket yang kamu pilih: Professional atau Business Launch. Alat dan bahan praktik sudah termasuk. Kirim pesan WhatsApp untuk rincian biaya.`,
     },
   ],
 };
 
 export const semuaProgram = [programBarista, programBisnis];
+
+export const jangkarPaket = (nama: string) => nama.toLowerCase().replaceAll(" ", "-");
 
 export function cariProgram(slug: string) {
   return semuaProgram.find((p) => p.slug === slug);
