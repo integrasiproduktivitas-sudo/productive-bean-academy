@@ -6,7 +6,7 @@ import { TombolWhatsApp } from "@/components/tombol-whatsapp";
 /** Tombol WhatsApp yang selalu terjangkau ibu jari di layar kecil. */
 export function BarWhatsApp({ program }: { program: Record<string, string> }) {
   const jalur = usePathname();
-  // Halaman lowongan punya tombol kirim sendiri.
+  // Halaman lowongan punya tombol WhatsApp sendiri di tiap tempat.
   if (jalur.startsWith("/lowongan/")) return null;
   const nama = program[jalur];
   return (

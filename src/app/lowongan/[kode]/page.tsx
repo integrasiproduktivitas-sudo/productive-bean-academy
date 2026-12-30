@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FormulirLamaran } from "@/components/formulir-lamaran";
 import { KepalaHalaman } from "@/components/kepala-halaman";
-import { rincianLowongan, sidikKode } from "@/data/lowongan";
+import { TombolWhatsApp } from "@/components/tombol-whatsapp";
+import { sidikKode, tempatKerja } from "@/data/lowongan";
 
 export const metadata: Metadata = {
-  title: "Lowongan barista",
-  description: "Isi data singkat, lalu kirim lamaranmu lewat WhatsApp.",
+  title: "Penempatan kerja barista",
+  description: "Kedai yang sedang membutuhkan barista.",
   robots: { index: false, follow: false, noarchive: true },
   referrer: "no-referrer",
 };
@@ -15,43 +15,56 @@ export const metadata: Metadata = {
 export default async function HalamanLowongan({ params }: PageProps<"/lowongan/[kode]">) {
   const { kode } = await params;
   if (createHash("sha256").update(kode).digest("hex") !== sidikKode) notFound();
+  const ada = tempatKerja.length > 0;
 
   return (
     <>
       <KepalaHalaman
-        judul="Lowongan barista"
-        teks="Isi data singkat di bawah. Lamaranmu langsung tersusun jadi pesan WhatsApp, kamu tinggal kirim."
+        judul="Penempatan kerja barista"
+        teks={
+          ada
+            ? "Kedai di bawah ini sedang butuh barista. Pilih tempat yang kamu mau, lalu kirim minatmu lewat WhatsApp."
+            : "Di sini kamu bisa melihat kedai yang sedang butuh barista, lalu memilih tempat yang kamu mau."
+        }
       />
       <section className="seksi">
-        <div className="wadah grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-          <FormulirLamaran />
-          <div className="space-y-10 lg:order-first lg:col-start-2 lg:row-start-1">
-            {rincianLowongan.length > 0 && (
-              <div>
-                <h2 className="text-2xl">Tentang lowongan ini</h2>
-                <dl className="mt-4 border-t border-espresso/25">
-                  {rincianLowongan.map((r) => (
-                    <div key={r.label} className="border-b border-espresso/25 py-3">
-                      <dt className="text-muted-foreground">{r.label}</dt>
-                      <dd className="font-semibold">{r.isi}</dd>
+        <div className="wadah">
+          {ada ? (
+            <>
+              <ul className="border-t-2 border-espresso">
+                {tempatKerja.map((t) => (
+                  <li key={`${t.nama} ${t.lokasi}`} className="grid gap-x-10 gap-y-5 border-b border-espresso/25 py-8 md:grid-cols-[1fr_1.4fr_auto] md:items-start">
+                    <div>
+                      <h2 className="text-2xl">{t.nama}</h2>
+                      <p className="mt-1.5">{t.lokasi}</p>
                     </div>
-                  ))}
-                </dl>
-              </div>
-            )}
-            <div>
-              <h2 className="text-2xl">Cara melamar</h2>
-              <ol className="mt-4 list-decimal space-y-3 pl-5 marker:font-bold">
-                <li>Isi formulirnya, lalu ketuk tombol kirim.</li>
-                <li>WhatsApp terbuka dengan pesan yang sudah jadi. Periksa, lalu kirim.</li>
-                <li>Lampirkan CV di percakapan yang sama kalau kamu punya.</li>
-              </ol>
-              <p className="mt-5">
-                Datamu tidak disimpan di website ini, hanya masuk ke pesan WhatsApp yang kamu kirim. Mengirim
-                lamaran belum berarti diterima.
+                    <dl className="space-y-2">
+                      {t.rincian.map((r) => (
+                        <div key={r.label} className="grid grid-cols-[7.5rem_1fr] gap-3">
+                          <dt className="text-muted-foreground">{r.label}</dt>
+                          <dd className="font-semibold">{r.isi}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <TombolWhatsApp pesan={`saya berminat bekerja sebagai barista di ${t.nama}, ${t.lokasi}. Nama saya `}>
+                      Pilih tempat ini
+                    </TombolWhatsApp>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 max-w-[62ch]">
+                Memilih tempat belum berarti diterima. Keputusannya ada di kedai yang membuka lowongan.
               </p>
-            </div>
-          </div>
+            </>
+          ) : (
+            <>
+              <h2>Belum ada tempat yang dibuka</h2>
+              <p className="mt-4 max-w-[52ch] text-lg">Minta dikabari, supaya kamu tahu saat ada kedai yang butuh barista.</p>
+              <TombolWhatsApp pesan="tolong kabari saya kalau ada kedai yang butuh barista. Nama saya " className="mt-7">
+                Kabari saya
+              </TombolWhatsApp>
+            </>
+          )}
         </div>
       </section>
     </>
