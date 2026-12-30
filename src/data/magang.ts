@@ -1,4 +1,4 @@
-import fotoKedai from "@/assets/galeri/rata-coffee-kedai.webp";
+import { foto } from "@/data/galeri";
 
 /** Tempat magang. Sumber: ratacoffee.linkproductive.com (dibaca 27 Desember 2026). */
 export const tempatMagang = {
@@ -8,9 +8,7 @@ export const tempatMagang = {
     { nama: "RS Krakatau Medika (RSKM)", catatan: "Outlet kedua, di area rumah sakit" },
   ],
   menu: "Espresso, flavour latte, manual brew, matcha, dan teh",
-  foto: {
-    src: fotoKedai,
-    alt: "Dinding depan Rata Coffee dengan papan nama, jendela pesan, dan logo kedai",
-    label: "Rata Coffee, Ruko BBS",
-  },
+  foto: foto.rataBbs,
+  /** Foto outlet kedua, tampil berdampingan di bawah foto utama. */
+  fotoOutletKedua: [foto.rataRskm, foto.rataRskmMeja],
 };

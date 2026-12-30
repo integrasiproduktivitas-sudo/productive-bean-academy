@@ -1,4 +1,7 @@
 import type { StaticImageData } from "next/image";
+import rataBbs from "@/assets/galeri/rata-coffee-kedai.webp";
+import rataRskm from "@/assets/galeri/rata-coffee-rskm-jendela.jpg";
+import rataRskmMeja from "@/assets/galeri/rata-coffee-rskm-meja.jpg";
 import manualBrew from "@/assets/galeri/latihan-manual-brew.jpg";
 import kelasMesin from "@/assets/galeri/kelas-mesin-espresso.jpg";
 import kelasGrinder from "@/assets/galeri/kelas-perhatikan-grinder.jpg";
@@ -55,6 +58,21 @@ export type KelompokGaleri = {
  * Kalau sudah ada foto asli, ganti isinya, ubah keterangannya, lalu hapus `kredit`.
  */
 export const foto = {
+  rataBbs: {
+    src: rataBbs,
+    alt: "Dinding depan Rata Coffee dengan papan nama, jendela pesan, dan logo kedai",
+    label: "Rata Coffee, Ruko BBS",
+  },
+  rataRskm: {
+    src: rataRskm,
+    alt: "Jendela pesan Rata Coffee di RSKM dengan tanda buka, daftar menu, dan logo kedai di bawahnya",
+    label: "Rata Coffee, RSKM",
+  },
+  rataRskmMeja: {
+    src: rataRskmMeja,
+    alt: "Meja pesan bermotif marmer di Rata Coffee RSKM dengan daftar menu kopi dan nonkopi",
+    label: "Meja pesan RSKM",
+  },
   manualBrew: {
     src: manualBrew,
     alt: "Peserta menakar kopi untuk manual brew, dengan ketel, penggiling tangan, dan dripper V60 di meja",
@@ -298,5 +316,11 @@ export const galeri: KelompokGaleri[] = [
       foto.kelasAmati,
       foto.kelasPenjelasan,
     ],
+  },
+  {
+    id: "tempat-magang",
+    judul: "Tempat magang",
+    keterangan: "Dua outlet Rata Coffee di Cilegon: Ruko BBS dan RS Krakatau Medika (RSKM).",
+    foto: [foto.rataBbs, foto.rataRskm, foto.rataRskmMeja],
   },
 ];
