@@ -1,4 +1,5 @@
 import { lokasiPraktik } from "@/config/situs";
+import { kelasGratisTerdekat } from "@/data/kelas-gratis";
 
 export type TanyaJawab = { tanya: string; jawab: string };
 
@@ -17,7 +18,7 @@ export const faqUmum: TanyaJawab[] = [
   {
     tanya: "Bisa coba kelasnya dulu sebelum mendaftar?",
     jawab:
-      "Bisa. Ada kelas percobaan gratis supaya kamu bisa merasakan suasana belajarnya dulu. Daftar lewat WhatsApp, lalu kami kabari tanggal dan tempatnya.",
+      `Bisa. Ada kelas percobaan gratis selama 90 menit supaya kamu bisa merasakan suasana belajarnya dulu. Yang terdekat ${kelasGratisTerdekat.tanggal} di Cilegon. Daftar lewat WhatsApp.`,
   },
   {
     tanya: "Apakah kelasnya langsung praktik?",
