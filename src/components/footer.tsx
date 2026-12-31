@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { induk, kantor, kontak, navigasi, sosial } from "@/config/situs";
+import { formTrainer, induk, kantor, kontak, navigasi, sosial } from "@/config/situs";
 import { tautanWhatsApp } from "@/lib/whatsapp";
 
 const tautan = "inline-block py-1.5 underline-offset-4 hover:underline";
@@ -21,6 +21,11 @@ export function Footer() {
                 <Link href={n.href} className={tautan}>{n.label}</Link>
               </li>
             ))}
+            {formTrainer && (
+              <li>
+                <Link href="/tentang-kontak#trainer" className={tautan}>Open call trainer</Link>
+              </li>
+            )}
           </ul>
         </nav>
         <div>

@@ -1,6 +1,7 @@
 import { KepalaHalaman } from "@/components/kepala-halaman";
 import { TombolWhatsApp } from "@/components/tombol-whatsapp";
-import { induk, kantor, kontak, situs, sosial, tempatPraktik } from "@/config/situs";
+import { Button } from "@/components/ui/button";
+import { formTrainer, induk, kantor, kontak, situs, sosial, tempatPraktik } from "@/config/situs";
 import { semuaProgram } from "@/data/program";
 import { metadataHalaman } from "@/lib/seo";
 
@@ -95,6 +96,22 @@ export default function HalamanTentangKontak() {
           </div>
         </div>
       </section>
+
+      {formTrainer && (
+        <section id="trainer" className="seksi scroll-mt-10">
+          <div className="wadah">
+            <h2>Open call trainer</h2>
+            <p className="mt-4 max-w-[60ch] text-lg">
+              Ingin mengajar di {situs.nama}? Isi formulir pendaftaran trainer di bawah ini.
+            </p>
+            <Button asChild size="xl" className="mt-8 w-full sm:w-auto">
+              <a href={formTrainer} target="_blank" rel="noopener noreferrer">
+                Daftar jadi trainer<span className="sr-only"> lewat Google Form (tab baru)</span>
+              </a>
+            </Button>
+          </div>
+        </section>
+      )}
     </>
   );
 }

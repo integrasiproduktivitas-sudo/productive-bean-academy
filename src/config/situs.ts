@@ -70,6 +70,10 @@ export const sosial = [
   },
 ];
 
+/** Google Form open call trainer. Kosongkan ("") bila pendaftaran ditutup, bagiannya ikut hilang. */
+export const formTrainer =
+  "https://docs.google.com/forms/d/e/1FAIpQLSf47nKufI78rfpOlanoUZiSFEXFKsJfwiBVO1YSI5TeD2uT4g/viewform";
+
 export const navigasi = [
   { label: "Beranda", href: "/" },
   { label: "Peluang", href: "/peluang" },

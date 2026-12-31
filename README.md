@@ -16,7 +16,7 @@ Versi produksi: `npm run build` lalu `npm start`.
 
 | Yang diubah | File |
 | --- | --- |
-| Kontak, alamat, media sosial, lokasi praktik | `src/config/situs.ts` |
+| Kontak, alamat, media sosial, lokasi praktik, tautan formulir trainer | `src/config/situs.ts` |
 | Program: materi, alat, paket, biaya, jadwal, mentor, sertifikat, FAQ program | `src/data/program.ts` |
 | FAQ beranda | `src/data/faq.ts` |
 | Foto (versi kecilnya dibuat otomatis saat build) | `src/assets` |
