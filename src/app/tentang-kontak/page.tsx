@@ -102,7 +102,12 @@ export default function HalamanTentangKontak() {
           <div className="wadah">
             <h2>Open call trainer</h2>
             <p className="mt-4 max-w-[60ch] text-lg">
-              Ingin mengajar di {situs.nama}? Isi formulir pendaftaran trainer di bawah ini.
+              Kami mencari barista yang mau mengajar di kelas-kelas berikutnya. Belum pernah mengajar? Tetap
+              boleh daftar. Sertifikat menjadi nilai tambah, bukan syarat.
+            </p>
+            <p className="mt-3 max-w-[60ch]">
+              <b>Alurnya:</b> isi formulir sekitar 5 menit, interview, seleksi, lalu masuk daftar trainer kami.
+              Interview bisa di Cilegon, lewat video call, atau telepon WhatsApp.
             </p>
             <Button asChild size="xl" className="mt-8 w-full sm:w-auto">
               <a href={formTrainer} target="_blank" rel="noopener noreferrer">
