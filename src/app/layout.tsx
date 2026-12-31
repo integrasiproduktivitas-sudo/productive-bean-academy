@@ -4,6 +4,7 @@ import { BarWhatsApp } from "@/components/bar-whatsapp";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
+import { Kerangka } from "@/components/kerangka";
 import { situs } from "@/config/situs";
 import { semuaProgram } from "@/data/program";
 import { ldOrganisasi } from "@/lib/seo";
@@ -34,10 +35,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Langsung ke isi
         </a>
-        <Header />
+        <Kerangka>
+          <Header />
+        </Kerangka>
         <main id="isi">{children}</main>
-        <Footer />
-        <BarWhatsApp program={programPerHalaman} />
+        <Kerangka>
+          <Footer />
+          <BarWhatsApp program={programPerHalaman} />
+        </Kerangka>
         <JsonLd data={ldOrganisasi} />
       </body>
     </html>
